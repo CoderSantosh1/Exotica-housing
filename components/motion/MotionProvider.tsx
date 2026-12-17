@@ -61,7 +61,7 @@ function splitWords(el: HTMLElement) {
   walk(el);
 }
 
-const ANIMATED = "[data-panels],[data-anim],[data-stagger],[data-parallax],[data-hero],[data-curtain],[data-wipe],[data-pill],[data-badge],[data-drift],[data-inview],[data-draw],[data-hscroll]";
+const ANIMATED = "[data-expand],[data-panels],[data-anim],[data-stagger],[data-parallax],[data-hero],[data-curtain],[data-wipe],[data-pill],[data-badge],[data-drift],[data-inview],[data-draw],[data-hscroll]";
 
 /** React puts a "__reactFiber$…" key on every DOM node it has hydrated. */
 function allHydrated() {
@@ -153,6 +153,14 @@ function setup(root: HTMLElement) {
   // Badge pops in spinning (its text ring keeps turning via CSS)
   root.querySelectorAll<HTMLElement>("[data-badge]").forEach((el) => {
     gsap.fromTo(el, { autoAlpha: 0, scale: 0.2, rotate: -180 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.6, ease: "back.out(1.4)", delay: 1.1, scrollTrigger: once(el, "top 92%") });
+  });
+
+  // Showcase photo grows from a rounded card to full width while scrolling
+  root.querySelectorAll<HTMLElement>("[data-expand]").forEach((el) => {
+    const img = el.querySelector(".o32__img img");
+    const side = window.innerWidth < 900 ? 4 : 7;
+    gsap.fromTo(el, { clipPath: `inset(0% ${side}% 0% ${side}% round 32px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 10%", scrub: true } });
+    if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
   });
 
   // Focus panels rise in one after another

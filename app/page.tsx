@@ -7,13 +7,12 @@ import {
   AwardCards,
   BankMarquee,
   ContactSection,
-  FeatureCards,
   FocusPanels,
+  One32Showcase,
   HeroSlider,
   IconList,
-  MediaSplit,
   NewsCards,
-  PropertyCards,
+  ProjectIndex,
   TestimonialCards,
   type HeroSlide,
 } from "@/components/sections";
@@ -74,9 +73,9 @@ export default function Home() {
           as="h1"
           title={<>Welcome to the <br />world of <Hl>Exotica.</Hl></>}
           images={[
-            { src: "/images/fresco/fresco.webp", pos: "36% 50%", alt: "Exotica Fresco residential towers and entrance by Exotica Housing" },
-            { src: "/images/about-banner.webp", alt: "Luxury living room and balcony view in an Exotica home" },
-            { src: "/images/dreamville/banner.webp", alt: "Exotica Dreamville apartments with green open spaces" },
+            { src: "/images/about-banner.webp", pos: "50% 50%", alt: "Luxury terrace lounge overlooking the city skyline at sunset" },
+            { src: "/images/Driven-banner.webp", pos: "30% 50%", alt: "City skyline at night" },
+            { src: "/images/dreamville/banner-hd.webp", alt: "Exotica Dreamville apartments with green open spaces" },
           ]}
         >
           <p className="prose">
@@ -106,31 +105,33 @@ export default function Home() {
         />
       </Section>
 
-      <Section tone="white">
-        <MediaSplit
-          label="Commercial & IT/ITES"
-          title={<>Exotica One32, <br /><Hl>Sector 132 Noida</Hl></>}
-          image="/images/Banner-one32-23.webp"
-          alt="Exotica One32 premium office spaces, Noida Expressway"
-          variant="arch"
-          ratio="4 / 4.6"
-          caption="Exotica One32 — Sector 132, Noida Expressway"
-        >
-          <p className="prose">
-            A new chapter in commercial excellence is unfolding as Exotica’s iconic commercial destination is on the horizon. Strategically located and designed for the future, this is where aspirations will find their stage.
-          </p>
-          <div className="row-actions mt-m">
+      <One32Showcase
+        label="Commercial & IT/ITES"
+        title={<>Exotica One32, <br /><Hl>Sector 132 Noida</Hl></>}
+        text="A new chapter in commercial excellence is unfolding as Exotica’s iconic commercial destination is on the horizon. Strategically located and designed for the future, this is where aspirations will find their stage."
+        actions={
+          <>
             <Pill href="/exotica-one32/">Book your space</Pill>
-            <span className="rera-chip"><Check /> RERA No. {RERA_ONE32}</span>
-          </div>
-        </MediaSplit>
-        <div className="mt-xl" />
-        <FeatureCards items={one32Highlights.map((c) => ({ icon: c.icon, title: c.t, text: c.d }))} />
-      </Section>
+            <span className="rera-chip rera-chip--light"><Check /> RERA No. {RERA_ONE32}</span>
+          </>
+        }
+        image="/images/Banner-one32-23.webp"
+        alt="Exotica One32 premium office spaces, Noida Expressway"
+        highlights={one32Highlights.map((c) => ({ icon: c.icon, title: c.t, text: c.d }))}
+      />
 
       <Section tone="light">
-        <SectionHead center label="Our Properties" title="Explore Our Residential Projects" text="At Exotica, we believe that luxury lies in the details. No matter what your destination is, your journey begins here." />
-        <PropertyCards items={residential} />
+        <SectionHead
+          label="Our Properties"
+          title={<>Explore Our Residential <Hl>Projects</Hl></>}
+          aside={
+            <div className="pindex-aside">
+              <p>At Exotica, we believe that luxury lies in the details. No matter what your destination is, your journey begins here.</p>
+              <Link href="/residential" className="text-link">View all projects <ArrowRight /></Link>
+            </div>
+          }
+        />
+        <ProjectIndex items={residential} />
       </Section>
 
       <Section tone="white">
@@ -147,7 +148,7 @@ export default function Home() {
       <TestimonialCards items={testimonials} />
 
       <Section tone="white">
-        <SectionHead center label="Media" title="Latest News & Events" text="Together, we create more than spaces. We create stories." aside={<Pill href="/media" variant="outline">View All Media</Pill>} />
+        <SectionHead center label="Media" title={<>Latest News <Hl>&amp; Events</Hl></>} text="Together, we create more than spaces. We create stories." />
         <NewsCards
           items={[
             { href: "/media", img: "/uploads/news/the-times-of-india-october-11-2025.webp", alt: "Exotica Housing in The Times of India", tag: "In the News", date: "11 Oct 2025", title: "Exotica Housing in The Times of India", text: "Read the latest press coverage of Exotica One32 and our projects across leading publications.", by: "Exotica Media" },
@@ -163,6 +164,7 @@ export default function Home() {
             })),
           ]}
         />
+        <div className="center mt-l" data-anim="fade"><Pill href="/media" variant="outline">View All Media</Pill></div>
       </Section>
 
       <BankMarquee />

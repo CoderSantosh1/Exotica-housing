@@ -3,24 +3,35 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 
 export type NewsItem = { href: string; img: string; alt: string; tag: string; date?: string; title: string; text: string; by?: string; external?: boolean; contain?: boolean; cta?: string };
 
-/** Editorial cards (image, date, serif title). Plain <a> so query-string URLs load as full pages. */
+/**
+ * News & events — image-first cards.
+ * The photo fills the card; tag + date sit on top, the title at the bottom.
+ * On hover the card lifts, the photo zooms and the short text + "Read more" slide up.
+ * Plain <a> so query-string URLs load as full pages.
+ */
 export default function NewsCards({ items, cols = 3 }: { items: NewsItem[]; cols?: 2 | 3 }) {
   return (
-    <div className={`bgrid bgrid--${cols}`} data-stagger>
+    <div className={`ncards ncards--${cols}`} data-stagger>
       {items.map((n) => {
         const ext = n.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
         return (
-          <a href={n.href} className="bcard" key={n.href + n.title} {...ext}>
-            <div className={`bcard__img ${n.contain ? "bcard__img--contain" : ""}`}>
-              <Image src={n.img} alt={n.alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
+          <a href={n.href} className="ncard" key={n.href + n.title} {...ext}>
+            <div className="ncard__img">
+              <Image src={n.img} alt={n.alt} fill quality={90} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
             </div>
-            <div className="bcard__meta">
-              <span className="bcard__tag">{n.tag}</span>
-              {n.date && <span>{n.date}</span>}
+            <div className="ncard__top">
+              <span className="ncard__tag">{n.tag}</span>
+              {n.date && <span className="ncard__date">{n.date}</span>}
             </div>
-            <h3>{n.title}</h3>
-            <p>{n.text}</p>
-            <span className="bcard__go">{n.cta ?? "Read more"} <ArrowUpRight /></span>
+            <div className="ncard__body">
+              <h3>{n.title}</h3>
+              <div className="ncard__more">
+                <p>{n.text}</p>
+                <span className="ncard__go">
+                  {n.cta ?? "Read more"} <i><ArrowUpRight /></i>
+                </span>
+              </div>
+            </div>
           </a>
         );
       })}

@@ -15,7 +15,7 @@ export const stats = [
 export const focus = [
   {
     href: "/residential",
-    img: "/images/dreamville/Exotica-Dreamville.webp",
+    img: "/images/dreamville/Exotica-Dreamville-hd.webp",
     pos: "50% 50%",
     alt: "Exotica Dreamville residential towers",
     icon: "/images/icon1.svg",

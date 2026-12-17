@@ -13,7 +13,7 @@ const DEFAULT_TEXT =
 /** Full dark section with resident video stories. */
 export default function TestimonialCards({
   items,
-  bg = "/images/fresco/fresco1.webp",
+  bg = "/images/fresco/fresco1-hd.webp",
   label = "Testimonials",
   title = "What Our Residents Say",
   text = "Discover real stories from real residents.",

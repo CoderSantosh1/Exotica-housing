@@ -1,8 +1,6 @@
-import { splitNode } from "@/components/motion/split";
 import Link from "next/link";
 import { apps, contact, footerNav, residential, socials } from "@/lib/site";
 import { Mail, Phone, Pin, SocialIcon } from "@/components/ui/Icons";
-import { EnquireButton } from "@/components/ui/EnquireButton";
 
 const company = [
   { label: "About Us", href: "/about" },
@@ -12,37 +10,73 @@ const company = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
+/**
+ * Footer — dark, classic luxury:
+ *  centred logo, tagline and social icons, with gold lines drawing out to the sides
+ *  four columns (quick links, projects, company, get in touch + apps)
+ *  copyright bar
+ */
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer__media" aria-hidden="true">
-        <video autoPlay loop muted playsInline preload="none" poster="/images/fresco/Fresco-night-view.webp">
-          <source src="/video/Footer.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div className="container footer__inner">
-        <div className="footer__cta">
-          <p className="footer__eyebrow" data-anim="fade">Creating Space for Life</p>
-          <h2 data-anim="words" data-split="1">{splitNode(<>Let&apos;s find your next <span className="accent">address.</span></>, "anim")}</h2>
-          <div className="row-actions" data-anim="fade">
-            <EnquireButton className="btn btn--gold">Enquire Now</EnquireButton>
-            <a className="btn btn--line" href={`tel:${contact.phones[0]}`}><span>Call {contact.phones[0]}</span></a>
-          </div>
-        </div>
-
-        <div className="footer__grid" data-stagger>
-          <div className="footer__brand">
-            <Link href="/" className="footer__logo" aria-label="Exotica Housing home">
+    <footer className="fx">
+      <div className="container fx__inner">
+        <div className="fx__brand" data-inview>
+          <span className="fx__line" aria-hidden="true" />
+          <div className="fx__brand-mid">
+            <Link href="/" className="fx__logo" aria-label="Exotica Housing home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/exotica-white.svg" alt="exotica" width={180} height={46} />
+              <img src="/images/exotica-white.svg" alt="exotica" width={200} height={50} />
             </Link>
-            <p className="footer__about">With over two decades of excellence, Exotica has redefined luxury living across Delhi/NCR.</p>
-            <div className="socials">
+            <p className="fx__tag">Two decades of luxury living across Delhi/NCR</p>
+            <div className="fx__socials">
               {socials.map((s) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}><SocialIcon name={s.icon} /></a>
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                  <SocialIcon name={s.icon} />
+                </a>
               ))}
             </div>
-            <div className="apps">
+          </div>
+          <span className="fx__line" aria-hidden="true" />
+        </div>
+
+        <div className="fx__cols" data-stagger>
+          <div className="fx__col">
+            <h2>Quick Links</h2>
+            <ul>{footerNav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
+          </div>
+          <div className="fx__col">
+            <h2>Our Projects</h2>
+            <ul>
+              {residential.map((r) => <li key={r.href}><Link href={r.href}>{r.name}</Link></li>)}
+              <li><Link href="/exotica-one32/">Exotica One32</Link></li>
+            </ul>
+          </div>
+          <div className="fx__col">
+            <h2>Company</h2>
+            <ul>{company.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
+          </div>
+          <div className="fx__col fx__contact">
+            <h2>Get in Touch</h2>
+            <ul>
+              <li>
+                <span className="fx__ic"><Pin /></span>
+                <span><b>Corporate Office</b>{contact.office.join(" ")}</span>
+              </li>
+              <li>
+                <span className="fx__ic"><Phone /></span>
+                <span>
+                  <b>Call Us</b>
+                  {contact.phones.map((p, i) => (
+                    <span key={p}><a href={`tel:${p}`}>{p}</a>{i < contact.phones.length - 1 && " / "}</span>
+                  ))}
+                </span>
+              </li>
+              <li>
+                <span className="fx__ic"><Mail /></span>
+                <span><b>Email Us</b><a href={`mailto:${contact.email}`}>{contact.email}</a></span>
+              </li>
+            </ul>
+            <div className="fx__apps">
               <a href={apps.apple} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/applestore.svg" alt="apple store" width={120} height={40} />
@@ -53,44 +87,17 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <div className="footer__col">
-            <h2>Quick Links</h2>
-            <ul>{footerNav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
-          </div>
-          <div className="footer__col">
-            <h2>Our Projects</h2>
-            <ul>
-              {residential.map((r) => <li key={r.href}><Link href={r.href}>{r.name}</Link></li>)}
-              <li><Link href="/exotica-one32/">Exotica One32</Link></li>
-            </ul>
-          </div>
-          <div className="footer__col">
-            <h2>Company</h2>
-            <ul>{company.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
-          </div>
-          <div className="footer__col">
-            <h2>Contact Info</h2>
-            <ul className="fcontact">
-              <li><span className="fcontact__icon"><Pin /></span><span><b>Corporate Office</b>{contact.office.join(" ")}</span></li>
-              <li>
-                <span className="fcontact__icon"><Phone /></span>
-                <span>
-                  <b>Call Us</b>
-                  {contact.phones.map((p, i) => (
-                    <span key={p}><a href={`tel:${p}`}>{p}</a>{i < contact.phones.length - 1 && " / "}</span>
-                  ))}
-                </span>
-              </li>
-              <li><span className="fcontact__icon"><Mail /></span><span><b>Email Us</b><a href={`mailto:${contact.email}`}>{contact.email}</a></span></li>
-            </ul>
-          </div>
         </div>
       </div>
-      <div className="footer__word" aria-hidden="true" data-anim="fade">EXOTICA</div>
-      <div className="footer__bar">
-        <div className="container footer__bar-inner">
+
+      <div className="fx__bar">
+        <div className="container fx__bar-inner">
           <p>Copyright 2026, All Right Reserved EXOTICA.</p>
-          <p><Link href="/disclaimer">Disclaimer</Link> <span className="footer__sep">/</span> <Link href="/sitemap">Sitemap</Link></p>
+          <p className="fx__legal">
+            <Link href="/disclaimer">Disclaimer</Link>
+            <span aria-hidden="true">✦</span>
+            <Link href="/sitemap">Sitemap</Link>
+          </p>
         </div>
       </div>
     </footer>

@@ -24,8 +24,8 @@ export default function About() {
         <AboutCollage
           title={<>A vision. A commitment. <br />A legacy in the <Hl>making.</Hl></>}
           images={[
-            { src: "/images/exotica-elegance/banner.webp", pos: "68% 50%", alt: "Exotica Elegance residential towers" },
-            { src: "/images/Driven-banner.webp", alt: "Exotica Housing leadership and vision for quality real estate development" },
+            { src: "/images/Driven-banner.webp", pos: "65% 50%", alt: "Exotica Housing leadership and vision for quality real estate development" },
+            { src: "/images/about-banner.webp", pos: "50% 50%", alt: "Luxury terrace lounge overlooking the city skyline at sunset" },
             { src: "/images/about1hover.webp", alt: "Exotica Housing residential development and community spaces" },
           ]}
         >
