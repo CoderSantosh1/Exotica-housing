@@ -21,6 +21,15 @@ const benton = localFont({
   ],
 });
 
+const optima = localFont({
+  variable: "--font-optima",
+  display: "swap",
+  src: [
+    { path: "./fonts/Optima-Regular.woff", weight: "400", style: "normal" },
+    { path: "./fonts/Optima-Medium.woff", weight: "500", style: "normal" },
+  ],
+});
+
 const freight = localFont({
   variable: "--font-head",
   display: "swap",
@@ -53,7 +62,7 @@ const GTM_ID = "GTM-K8WFXC2";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${benton.variable} ${freight.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${benton.variable} ${freight.variable} ${optima.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

@@ -654,26 +654,71 @@ button { font: inherit; }
   .hero__slide--active img, .marquee__track, .play-btn, .fab--wa::after { animation: none; }
 }
 
-/* ---------- Fonts (same as live site) ----------
-   Body: BentonSans (--font-main). Headings: Freight Big (--font-head), like h1–h6 on exoticahousing.in */
-h1, h2, h3, h4, h5, h6 { font-family: var(--font-head), Georgia, serif; }
-/* large display headings: Freight Big Light */
-.h-title, .hero__title, .banner__title, .cta-band h2, .thanks h1, .modal__head h2, .lead-head h2, .tl__year, .date-badge b {
-  font-family: var(--font-head), Georgia, serif; font-weight: 300; letter-spacing: -.005em;
+/* ---------- Fonts: same mapping as the live exoticahousing.in ----------
+   BentonSans  (--font-main)   : menu, buttons, links, labels, forms, small text
+   Freight Big (--font-head)   : all headings h1–h6, footer menu links
+   Optima      (--font-optima) : hero slide text + paragraphs                       */
+:root { --f-sans: var(--font-main), "Helvetica Neue", Arial, sans-serif; --f-head: var(--font-head), Georgia, serif; --f-optima: var(--font-optima), Optima, Candara, sans-serif; }
+body { font-family: var(--f-sans); }
+
+/* Headings → Freight Big Light (live: font-family 'Freight-BigLight') */
+h1, h2, h3, h4, h5, h6,
+.h-title, .banner__title, .cta-band h2, .thanks h1, .modal__head h2, .lead-head h2,
+.fcard h3, .wcard h3, .tcard h3, .qcard h3, .bcard h3, .office h3, .job h3, .tl__card h3, .tl__year,
+.jd__h, .jd-side h2, .sitemap-grid h2, .date-badge b, .faq summary {
+  font-family: var(--f-head); font-weight: 300; letter-spacing: 0;
 }
-.h-title { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.1; }
-.hero__title { font-size: min(96px, 6.8vw); line-height: 1.02; }
-.hero__title--long { font-size: min(80px, 5.6vw); }
-.banner__title { font-size: clamp(36px, 5vw, 66px); }
-.h-title .accent, .hero__title .accent, .banner__title .accent { font-family: var(--font-head), Georgia, serif; font-weight: 700; }
-/* card titles: Freight Big Bold */
-.fcard h3, .wcard h3, .prop h3, .tcard h3, .qcard h3, .bcard h3, .office h3, .job h3, .tl__card h3, .jd__h, .jd-side h2, .sitemap-grid h2, .gitem__cap, .footer h2 {
-  font-family: var(--font-head), Georgia, serif; font-weight: 700; letter-spacing: 0;
+.h-title { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.08; }
+.h-title .accent, .banner__title .accent, .cta-band h2 .accent, .thanks .accent { font-weight: 300; }
+.banner__title { font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; text-transform: uppercase; }
+.fcard h3, .bcard h3 { font-size: 26px; line-height: 1.2; }
+.wcard h3, .tl__card h3, .office h3 { font-size: 24px; line-height: 1.2; }
+.tcard h3 { font-size: 20px; }
+.job h3 { font-size: 30px; }
+.qcard h3 { font-size: 26px; }
+.tl__year { font-size: 34px; }
+.faq summary { font-size: 20px; }
+.jd__h { font-size: 30px; }
+.sitemap-grid h2 { font-size: 22px; }
+/* live: unit-plan captions + footer contact headings use Freight bold */
+.gitem__cap, .footer h2, .fcontact li b, .jd-side li b { font-family: var(--f-head); font-weight: 700; letter-spacing: .4px; }
+.gitem__cap { font-size: 18px; }
+
+/* Hero slide text → Optima (live: .slide__text Optima 500 / span Optima 400) */
+.hero__title { font-family: var(--f-optima); font-weight: 500; font-size: min(78px, 5.6vw); line-height: 1.05; letter-spacing: 0; }
+.hero__line--2 { font-weight: 400; font-size: .86em; }
+.hero__title .accent { font-family: var(--f-optima); font-weight: 500; }
+.hero__title--long { font-size: min(66px, 4.8vw); }
+@media (max-width: 1100px) { .hero__title { font-size: 7vw; } .hero__title--long { font-size: 5.8vw; } }
+@media (max-width: 760px) { .hero__title { font-size: 9vw; } .hero__title--long { font-size: 7.4vw; } }
+
+/* Paragraphs → Optima 18px (live: p { font-family: Optima; font-size: 18px; color: #474747 }) */
+p, .prose, .lead, .section-head__text, .fcard p, .wcard p, .bcard p, .qcard__text, .tl__card p, .tl__card li,
+.office p, .checklist li, .faq details p, .legal, .cta-band p, .footer__about, .msplit__body, .intro__text {
+  font-family: var(--f-optima);
 }
-.fcard h3, .prop h3, .bcard h3 { font-size: 22px; }
-.wcard h3 { font-size: 20px; }
-.footer h2 { font-size: 22px; }
-/* body-font UI text */
-.faq summary, .nav a, .btn, .label, .text-link, .iconlist li { font-family: var(--font-main), system-ui, sans-serif; }
-@media (max-width: 1100px) { .hero__title { font-size: 8vw; } .hero__title--long { font-size: 6.6vw; } }
-@media (max-width: 760px) { .hero__title { font-size: 10vw; } .hero__title--long { font-size: 8vw; } }
+.prose, .lead, .section-head__text { font-size: 18px; }
+.fcard p, .wcard p, .bcard p, .qcard__text, .office p, .checklist li, .faq details p { font-size: 16px; }
+
+/* Small UI text → BentonSans (live: nav 13px uppercase, CTA links 12px uppercase spaced) */
+.nav a { font-family: var(--f-sans); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px; }
+.btn, .text-link, .tab, .label, .prop__badge, .tcard__tag, .bcard__tag, .hero__rera, .rera-chip,
+.field label, .field input, .field textarea, .agree, .form__msg, .job__k, .job__v, .job__loc, .bcard__by,
+.date-badge span, .prop__loc, .prop__meta, .qcard__role, .banner__crumbs, .iconlist li, .legend div,
+.fcontact li, .footer__bar, .contact-mini a, .drawer__contact, .modal__foot strong, .modal__body p, .note, .footer ul a {
+  font-family: var(--f-sans);
+}
+.btn { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; }
+.text-link { font-size: 12.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; }
+.tab { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; }
+.modal__body p, .note { font-size: 14px; }
+/* live: project names on cards = BentonSans 500 uppercase (h5 "EXOTICA DREAMVILLE") */
+.prop h3 { font-family: var(--f-sans); font-weight: 500; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+/* live: stat labels = Freight Big Light 20px */
+.iconlist li { font-family: var(--f-head); font-weight: 300; font-size: 19px; }
+.iconlist b { font-family: var(--f-head); font-weight: 700; }
+/* live: footer menu links = "Freight Big" light */
+.footer ul:not(.fcontact) a { font-family: var(--f-head); font-weight: 300; font-size: 19px; letter-spacing: .6px; }
+.drawer nav a { font-family: var(--f-head); font-weight: 300; font-size: 28px; }
+/* Freight Big has no "+" glyph, so numbers like 20+ / 4000+ use BentonSans */
+.iconlist b { font-family: var(--f-sans); font-weight: 500; font-size: .9em; }
