@@ -34,7 +34,7 @@ export default function PageBanner({
         ) : (
           desktop && (
             <picture>
-              <Image src={desktop} alt={alt} fill priority quality={90} sizes="100vw" />
+              <Image src={desktop} alt={alt} fill priority quality={90} sizes="(max-width: 767px) 300vw, 100vw" />
             </picture>
           )
         )}

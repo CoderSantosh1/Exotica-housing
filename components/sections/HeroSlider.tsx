@@ -128,7 +128,7 @@ export default function HeroSlider({
               >
                 <picture>
                   <source media="(max-width: 767px)" srcSet={sl.mobile} />
-                  <Image src={sl.desktop} alt={sl.alt} fill priority={k === 0} quality={90} sizes="100vw" />
+                  <Image src={sl.desktop} alt={sl.alt} fill priority={k === 0} quality={90} sizes="(max-width: 767px) 300vw, 100vw" />
                 </picture>
               </div>
             ))

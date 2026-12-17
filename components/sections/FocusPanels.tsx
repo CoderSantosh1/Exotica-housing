@@ -58,7 +58,7 @@ export default function FocusPanels({ items, interval = 5500 }: { items: FocusPa
             onClick={() => setActive(i)}
           >
             <div className="fpanel__img">
-              <Image src={f.img} alt={f.alt} fill quality={90} sizes="(max-width: 900px) 100vw, 62vw" style={{ objectPosition: f.pos }} />
+              <Image src={f.img} alt={f.alt} fill quality={90} sizes="(max-width: 900px) 200vw, 100vw" style={{ objectPosition: f.pos }} />
             </div>
             <span className="fpanel__num">{String(i + 1).padStart(2, "0")}</span>
 

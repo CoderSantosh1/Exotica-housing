@@ -71,7 +71,7 @@ export default function ProjectIndex({ items }: { items: ResidentialCard[] }) {
               >
                 <span className="pindex__n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="pindex__thumb">
-                  <Image src={p.homeImage} alt="" fill quality={90} sizes="96px" style={{ objectPosition: p.imagePos }} />
+                  <Image src={p.homeImage} alt="" fill quality={90} sizes="220px" style={{ objectPosition: p.imagePos }} />
                 </span>
                 <span className="pindex__name">{p.name.replace(/^Exotica\s+/, "")}<em>Exotica</em></span>
                 <span className="pindex__loc"><Pin /> {p.location}</span>
@@ -87,7 +87,7 @@ export default function ProjectIndex({ items }: { items: ResidentialCard[] }) {
       <div className="pindex__float" ref={float} aria-hidden="true">
         {items.map((p, i) => (
           <div key={p.slug} className={`pindex__shot ${active === i ? "is-on" : ""}`}>
-            <Image src={p.homeImage} alt="" fill quality={90} sizes="380px" style={{ objectPosition: p.imagePos }} />
+            <Image src={p.homeImage} alt="" fill quality={90} sizes="520px" style={{ objectPosition: p.imagePos }} />
           </div>
         ))}
         <span className="pindex__badge">View project</span>

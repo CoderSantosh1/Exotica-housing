@@ -64,7 +64,7 @@ export default function AboutCollage({
         <div className="ab__media">
           <figure className="ab__main" data-curtain>
             <div className="ab__zoom" data-parallax="0.12">
-              <Image src={images[0].src} alt={images[0].alt} fill priority quality={90} sizes="(max-width: 900px) 90vw, 42vw" style={{ objectPosition: images[0].pos }} />
+              <Image src={images[0].src} alt={images[0].alt} fill priority quality={90} sizes="(max-width: 900px) 260vw, 100vw" style={{ objectPosition: images[0].pos }} />
             </div>
             <span className="ab__curtain" />
           </figure>
@@ -80,7 +80,7 @@ export default function AboutCollage({
           <div className="ab__rest">{Children.map(children, (c) => (isValidElement(c) && c.type === "p" ? null : c))}</div>
           <figure className="ab__wide" data-wipe>
             <div className="ab__zoom" data-parallax="0.1">
-              <Image src={images[2].src} alt={images[2].alt} fill quality={90} sizes="(max-width: 900px) 90vw, 48vw" style={{ objectPosition: images[2].pos }} />
+              <Image src={images[2].src} alt={images[2].alt} fill quality={90} sizes="(max-width: 900px) 140vw, 60vw" style={{ objectPosition: images[2].pos }} />
             </div>
           </figure>
         </div>

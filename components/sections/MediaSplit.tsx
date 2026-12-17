@@ -41,7 +41,7 @@ export default function MediaSplit({
           <div className="msplit__par" data-parallax="0.12">
             <picture>
               {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
-              <Image src={image} alt={alt} fill quality={90} sizes="(max-width: 900px) 100vw, 55vw" />
+              <Image src={image} alt={alt} fill quality={90} sizes="(max-width: 900px) 200vw, 100vw" />
             </picture>
           </div>
         </div>

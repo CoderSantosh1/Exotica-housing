@@ -9,7 +9,7 @@ function Card({ p, image, i }: { p: ResidentialCard; image: "list" | "home"; i: 
   return (
     <Link href={p.href} className="prop">
       <div className="prop__img">
-        <Image src={image === "list" ? p.listImage : p.homeImage} alt={image === "list" ? p.listAlt : p.homeAlt} fill quality={90} sizes="(max-width: 700px) 86vw, (max-width: 1100px) 50vw, 32vw" style={{ objectPosition: p.imagePos }} />
+        <Image src={image === "list" ? p.listImage : p.homeImage} alt={image === "list" ? p.listAlt : p.homeAlt} fill quality={90} sizes="(max-width: 700px) 200vw, (max-width: 1100px) 110vw, 75vw" style={{ objectPosition: p.imagePos }} />
         <span className="prop__badge">Delivered</span>
         <span className="prop__view">View <ArrowUpRight /></span>
       </div>

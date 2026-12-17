@@ -46,7 +46,7 @@ export default function One32Showcase({
 
       <div className="o32__stage" data-expand>
         <div className="o32__img">
-          <Image src={image} alt={alt} fill quality={90} sizes="100vw" />
+          <Image src={image} alt={alt} fill quality={90} sizes="(max-width: 900px) 300vw, 100vw" />
         </div>
         <span className="o32__big" data-parallax="0.5" aria-hidden="true">{big}</span>
         <div className="o32__shade" />

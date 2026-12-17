@@ -126,7 +126,7 @@ export default function Home() {
           title={<>Explore Our Residential <Hl>Projects</Hl></>}
           aside={
             <div className="pindex-aside">
-              <p>At Exotica, we believe that luxury lies in the details. No matter what your destination is, your journey begins here.</p>
+              {/* <p>At Exotica, we believe that luxury lies in the details. No matter what your destination is, your journey begins here.</p> */}
               <Link href="/residential" className="text-link">View all projects <ArrowRight /></Link>
             </div>
           }
