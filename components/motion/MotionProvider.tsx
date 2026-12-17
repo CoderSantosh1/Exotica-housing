@@ -61,7 +61,7 @@ function splitWords(el: HTMLElement) {
   walk(el);
 }
 
-const ANIMATED = "[data-expand],[data-panels],[data-anim],[data-stagger],[data-parallax],[data-hero],[data-curtain],[data-wipe],[data-pill],[data-badge],[data-drift],[data-inview],[data-draw],[data-hscroll]";
+const ANIMATED = "[data-expand],[data-panels],[data-anim],[data-stagger],[data-parallax],[data-hero],[data-curtain],[data-wipe],[data-badge],[data-drift],[data-inview],[data-draw],[data-hscroll]";
 
 /** React puts a "__reactFiber$…" key on every DOM node it has hydrated. */
 function allHydrated() {
@@ -122,14 +122,6 @@ function setup(root: HTMLElement) {
     const words = el.querySelectorAll(".hw");
     gsap.set(el, { visibility: "visible" });
     gsap.fromTo(words, { opacity: 0.16 }, { opacity: 1, ease: "none", stagger: 0.06, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 52%", scrub: 0.6 } });
-  });
-
-  // Small photo inside a heading opens up after the words have risen
-  root.querySelectorAll<HTMLElement>("[data-pill]").forEach((el) => {
-    const img = el.querySelector("img");
-    const tl = gsap.timeline({ scrollTrigger: once(el, "top 90%") });
-    tl.from(el, { width: 0, marginLeft: 0, marginRight: 0, duration: 1.5, ease: "expo.inOut" }, 0.45);
-    if (img) tl.from(img, { scale: 1.6, duration: 1.8, ease: "expo.out" }, 0.6);
   });
 
   // Photo revealed by a gold curtain that lifts away, image settles from a zoom

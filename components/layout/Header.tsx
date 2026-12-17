@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { contact, mainNav } from "@/lib/site";
 import { ArrowUpRight, Close } from "@/components/ui/Icons";
 import { EnquireButton } from "@/components/ui/EnquireButton";
@@ -13,25 +13,28 @@ function isActive(pathname: string, href: string) {
   return p === clean;
 }
 
-/** Transparent over the hero; turns solid on scroll; hides while scrolling down, returns on scroll up. */
+/** Transparent over the hero, turns solid on scroll; always fixed on top. */
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const lastY = useRef(0);
 
+  // Header always stays fixed on top; it only turns solid once you scroll past the hero edge.
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 60);
-      setHidden(y > 500 && y > lastY.current + 4);
-      if (y < lastY.current - 4 || y < 500) setHidden(false);
-      lastY.current = y;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 60);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   const [prevPath, setPrevPath] = useState(pathname);
@@ -48,7 +51,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header ${solid ? "header--solid" : ""} ${hidden && !open ? "header--hidden" : ""}`}>
+      <header className={`header ${solid ? "header--solid" : ""}`}>
         <div className="container header__inner">
           <Link href="/" className="header__logo" aria-label="Exotica Housing home">
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Children, Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { Label } from "@/components/ui";
 import RoundBadge from "@/components/motion/RoundBadge";
 import Counter from "@/components/motion/Counter";
@@ -7,31 +7,6 @@ import { splitNode } from "@/components/motion/split";
 
 type Img = { src: string; alt: string; pos?: string };
 
-/** Replaces the first <br /> of the title with an inline rounded image ("pill"). */
-function withPill(node: ReactNode, pill: ReactNode, st = { done: false }): ReactNode {
-  if (Array.isArray(node)) return node.map((c, k) => <Fragment key={k}>{withPill(c, pill, st)}</Fragment>);
-  if (isValidElement(node)) {
-    if (node.type === "br" && !st.done) {
-      st.done = true;
-      return <> {pill} </>;
-    }
-    const el = node as ReactElement<{ children?: ReactNode }>;
-    if (el.props.children === undefined) return el;
-    return cloneElement(el, undefined, withPill(el.props.children, pill, st));
-  }
-  return node;
-}
-
-/**
- * About section (home + about page) — editorial layout:
- *  - big heading with a small rounded photo that opens inside the sentence
- *  - tall arched photo revealed by a lifting gold curtain, slow zoom on scroll
- *  - rotating "Since 2005" badge on the photo edge
- *  - paragraph words light up while scrolling, stats with self-drawing lines
- *  - wide photo that slides open from the left
- *  - giant outline "Since 2005" moving sideways in the background
- * images: [0] = tall arched photo, [1] = small photo in the heading, [2] = wide photo
- */
 export default function AboutCollage({
   label = "About Us",
   title,
@@ -46,18 +21,13 @@ export default function AboutCollage({
   as?: "h1" | "h2";
 }) {
   const T = as;
-  const pill = (
-    <span className="ab__pill" data-pill aria-hidden="true">
-      <Image src={images[1].src} alt="" fill quality={90} sizes="240px" style={{ objectPosition: images[1].pos }} />
-    </span>
-  );
   return (
     <div className="ab">
       <div className="ab__bgword" data-drift aria-hidden="true">Since 2005 ✦ Since 2005</div>
 
       <div className="ab__head">
         <Label>{label}</Label>
-        <T className="ab__title" data-anim="words" data-split="1">{splitNode(<>{withPill(title, pill)}</>, "anim")}</T>
+        <T className="ab__title" data-anim="words" data-split="1">{splitNode(<>{title}</>, "anim")}</T>
       </div>
 
       <div className="ab__grid">
