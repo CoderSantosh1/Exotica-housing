@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="66" height="66.732" viewBox="0 0 66 66.732">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_478" data-name="Rectangle 478" width="60.618" height="66.732" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_4531" data-name="Group 4531" transform="translate(-12859.366 -1823)">
+    <rect id="Rectangle_480" data-name="Rectangle 480" width="66" height="66" transform="translate(12859.366 1823.366)" fill="none"/>
+    <g id="Group_4518" data-name="Group 4518" transform="translate(12862.575 1823)">
+      <path id="Path_11238" data-name="Path 11238" d="M20.566,8.839H30.728V25.216" transform="translate(19.826 8.731)" fill="none" stroke="#040504" stroke-linejoin="round" stroke-width="0.75"/>
+      <path id="Path_11237" data-name="Path 11237" d="M13.843,8.839H4.2V35.153" transform="translate(4.942 8.365)" fill="none" stroke="#040504" stroke-linejoin="round" stroke-width="0.75"/>
+      <path id="Path_11235" data-name="Path 11235" d="M18.542,5.553h3.813V38.464" transform="translate(17.804 5.038)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <path id="Path_11236" data-name="Path 11236" d="M9.181,48.443V5.553h3.813" transform="translate(9.218 4.517)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <rect id="Rectangle_477" data-name="Rectangle 477" width="13.187" height="6.736" transform="translate(22.699 5.348)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <g id="Group_4515" data-name="Group 4515" transform="translate(0 0)">
+        <g id="Group_4514" data-name="Group 4514" clip-path="url(#clip-path)">
+          <line id="Line_73" data-name="Line 73" y1="4.992" transform="translate(29.272 0)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+        </g>
+      </g>
+      <line id="Line_74" data-name="Line 74" x2="11.179" transform="translate(23.699 18.957)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <line id="Line_75" data-name="Line 75" x2="11.179" transform="translate(23.699 26.255)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <line id="Line_76" data-name="Line 76" x2="11.179" transform="translate(23.699 33.553)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <line id="Line_77" data-name="Line 77" x2="11.179" transform="translate(23.699 40.85)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <g id="Group_4517" data-name="Group 4517" transform="translate(0 0)">
+        <g id="Group_4516" data-name="Group 4516" clip-path="url(#clip-path)">
+          <path id="Path_11239" data-name="Path 11239" d="M55.408,23.18A28.047,28.047,0,0,1,.375,15.331v-.908H8.1" transform="translate(0.381 14.867)" fill="none" stroke="#040504" stroke-linejoin="round" stroke-width="0.75"/>
+          <path id="Path_11240" data-name="Path 11240" d="M24.058,35.877s-9.688-10.623,11.1-19.889C35.16,15.988,45.587,39.445,24.058,35.877Z" transform="translate(22.178 16.48)" fill="none" stroke="#040504" stroke-linejoin="round" stroke-width="0.75"/>
+          <path id="Path_11241" data-name="Path 11241" d="M17.772,29.022S30.987,22.764,36.2,35.631C36.2,35.631,23.269,43.132,17.772,29.022Z" transform="translate(18.077 28.347)" fill="none" stroke="#040504" stroke-linejoin="round" stroke-width="0.75"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

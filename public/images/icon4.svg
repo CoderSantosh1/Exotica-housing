@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44.908" height="55.981" viewBox="0 0 44.908 55.981">
+  <g id="Group_5007" data-name="Group 5007" transform="translate(-592.991 -1167.208)">
+    <g id="Group_5005" data-name="Group 5005" transform="translate(593.479 1167.695)">
+      <g id="Group_5006" data-name="Group 5006">
+        <g id="Group_5005-2" data-name="Group 5005">
+          <path id="Path_12359" data-name="Path 12359" d="M2976.275,342.7l-4.256,24.2h-13.34l-4.255-24.2" transform="translate(-2943.383 -342.696)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <line id="Line_888" data-name="Line 888" x2="36.359" transform="translate(3.717 9.326)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <line id="Line_889" data-name="Line 889" x2="30.137" transform="translate(6.791 17.041)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <line id="Line_890" data-name="Line 890" y2="21.232" transform="translate(27.168 31.202) rotate(30)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <g id="Group_5002" data-name="Group 5002" transform="translate(23.95 29.344) rotate(30)">
+            <path id="Path_12213" data-name="Path 12213" d="M0,3.535,3.415.12a.438.438,0,0,1,.6,0L7.431,3.535" transform="translate(0 0)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          </g>
+          <g id="Group_5003" data-name="Group 5003" transform="translate(15.101 44.671) rotate(30)">
+            <path id="Path_12214" data-name="Path 12214" d="M0,0,3.415,3.415a.438.438,0,0,0,.6,0L7.431,0" transform="translate(0 0)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          </g>
+          <path id="Path_12358" data-name="Path 12358" d="M2975.794,426.45V399.7h-24.6V426.45" transform="translate(-2941.528 -375.439)" fill="none" stroke="#03060c" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <line id="Line_886" data-name="Line 886" x2="9.667" y2="24.257" fill="none" stroke="#03060c" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <line id="Line_887" data-name="Line 887" x1="9.667" y2="24.257" transform="translate(34.267)" fill="none" stroke="#03060c" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+          <rect id="Rectangle_587" data-name="Rectangle 587" width="43.934" height="55.119" fill="none" stroke="#03060c" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.75"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

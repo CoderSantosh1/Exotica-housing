@@ -1,0 +1,135 @@
+export const SITE_URL = "https://exoticahousing.in";
+
+export const mainNav = [
+  { label: "About Us", href: "/about" },
+  { label: "Residential", href: "/residential" },
+  { label: "Commercial", href: "/exotica-one32/" },
+  { label: "CSR", href: "/csr" },
+  { label: "Media", href: "/media" },
+  { label: "Career", href: "/career" },
+  { label: "Contact Us", href: "/contact-us" },
+];
+
+export const footerNav = [
+  { label: "About Us", href: "/about" },
+  { label: "Residential", href: "/residential" },
+  { label: "Commercial", href: "/exotica-one32/" },
+  { label: "CSR", href: "/csr" },
+  { label: "Media", href: "/media" },
+  { label: "Career", href: "/career" },
+];
+
+export const footerQuick = [
+  { label: "Awards", href: "/awards" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Disclaimer", href: "/disclaimer" },
+  { label: "Sitemap", href: "/sitemap" },
+];
+
+export const contact = {
+  office: ["H-63, Sector 63, Noida,", "Uttar Pradesh 201301"],
+  phones: ["8010137137", "8010016016"],
+  email: "info@exoticahousing.in",
+};
+
+export const socials = [
+  { name: "Facebook", href: "https://www.facebook.com/exoticahousing/", icon: "facebook" },
+  { name: "Instagram", href: "https://www.instagram.com/exoticahousing?igsh=MTJwcGJsbmVzODl4ag==", icon: "instagram" },
+  { name: "YouTube", href: "https://www.youtube.com/user/ExoticaHousing/videos", icon: "youtube" },
+  { name: "X", href: "https://x.com/exoticahousing", icon: "x" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/exotica-housing/", icon: "linkedin" },
+] as const;
+
+export const apps = {
+  apple: "https://apps.apple.com/in/app/exotica-group/id6746064442",
+  google: "https://play.google.com/store/apps/details?id=com.exoticaapp",
+};
+
+export type ResidentialCard = {
+  slug: string;
+  name: string;
+  href: string;
+  homeImage: string;
+  homeAlt: string;
+  listImage: string;
+  listAlt: string;
+  location: string;
+  typologies: string;
+};
+
+export const residential: ResidentialCard[] = [
+  {
+    slug: "dreamville",
+    name: "Exotica Dreamville",
+    href: "/dreamville",
+    homeImage: "/images/Exotica-Dreamville.webp",
+    homeAlt: "Exotica Dreamville residential project in Ghaziabad",
+    listImage: "/images/project1.jpg",
+    listAlt: "Exotica Housing residential project",
+    location: "Sector 16C, Noida Extension",
+    typologies: "2 BHK, 2 BHK + Study, 3 BHK, 3 BHK + Study",
+  },
+  {
+    slug: "fresco",
+    name: "Exotica Fresco",
+    href: "/fresco",
+    homeImage: "/images/Exotica-Fresco.webp",
+    homeAlt: "Exotica Fresco residential apartments",
+    listImage: "/images/Exotica-Fresco.jpg",
+    listAlt: "Exotica Fresco residential project, Sector 137, Noida",
+    location: "Sector 137, Noida Expressway",
+    typologies: "2 BHK to 4 BHK + Study",
+  },
+  {
+    slug: "exotica-elegance",
+    name: "Exotica Elegance",
+    href: "/exotica-elegance",
+    homeImage: "/images/Exotica-Elegance.webp",
+    homeAlt: "Exotica Elegance residential project",
+    listImage: "/images/Exotica-Elegance.jpg",
+    listAlt: "Exotica Elegance residential project by Exotica Housing",
+    location: "Ahinsa Khand 2, Indirapuram, Ghaziabad",
+    typologies: "2 BHK, 3 BHK & 4 BHK",
+  },
+  {
+    slug: "exotica-eastern-court",
+    name: "Exotica Eastern Court",
+    href: "/exotica-eastern-court",
+    homeImage: "/images/Exotica-Eastern-Court.webp",
+    homeAlt: "Exotica Eastern Court residential project",
+    listImage: "/images/Exotica-Eastern-Court.jpg",
+    listAlt: "Exotica Eastern Court residential project by Exotica Housing",
+    location: "Crossings Republik, Ghaziabad (NH-24)",
+    typologies: "2 BHK, 3 BHK & 4 BHK",
+  },
+  {
+    slug: "exotica-east-square",
+    name: "Exotica East Square",
+    href: "/exotica-east-square",
+    homeImage: "/images/Exotica-East-Square.webp",
+    homeAlt: "Exotica East Square commercial development",
+    listImage: "/images/exotica-east-square-16.webp",
+    listAlt: "Exotica East Square residential project by Exotica Housing",
+    location: "Ahinsa Khand 2, Ghaziabad",
+    typologies: "3 BHK & 4 BHK Apartments",
+  },
+];
+
+export const events = [
+  {
+    id: "2",
+    title: "Senior Citizens Day",
+    date: "21 Aug 2018",
+    cover: "/uploads/events/11.webp",
+    photos: [13, 16, 19, 22, 11, 12, 14, 15, 17, 18, 20, 21],
+  },
+  {
+    id: "1",
+    title: "Corporate Warriors",
+    date: "01 Jun 2017",
+    cover: "/uploads/events/1.webp",
+    photos: [1, 4, 7, 10, 2, 3, 5, 6, 8, 9],
+  },
+];
+
+export const RERA_ONE32 = "UPRERAPRJ731857/04/2025";

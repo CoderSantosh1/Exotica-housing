@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="67.329" height="66.301" viewBox="0 0 67.329 66.301">
+  <g id="Group_4627" data-name="Group 4627" transform="translate(-1104.711 -1694.174)">
+    <g id="Group_4626" data-name="Group 4626" transform="translate(1105.086 1694.549)">
+      <circle id="Ellipse_9" data-name="Ellipse 9" cx="9.438" cy="9.438" r="9.438" transform="translate(24.359 25.479)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+      <path id="Path_11357" data-name="Path 11357" d="M401.353,405.031" transform="translate(-371.899 -355.87)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+      <path id="Path_11358" data-name="Path 11358" d="M407.144,432.608v-9.245l-19.4-20.329a5.648,5.648,0,0,1,7.993-7.983c2.606,2.6,16.653,20.755,21.579,21.376,2.155.27,5.087.127,6.984-1.069a23.2,23.2,0,0,0,5.51-4.964c1.534-2.037,6.638-8.763,7.615-9.737l5.606-5.608a5.646,5.646,0,0,1,7.985,7.985l-19.4,20.329v9.245" transform="translate(-386.086 -366.682)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+      <path id="Path_11359" data-name="Path 11359" d="M419.115,381.467a6.507,6.507,0,0,0-9.2.006l-.642.642-.654-.654a6.5,6.5,0,1,0-9.191,9.193l9.357,9.355a.664.664,0,0,0,.945.006l9.376-9.341a6.518,6.518,0,0,0,.01-9.206Z" transform="translate(-375.467 -379.549)" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="0.75"/>
+      <g id="Group_4623" data-name="Group 4623" transform="translate(48.149 3.438)">
+        <line id="Line_107" data-name="Line 107" x2="7.084" transform="translate(0 6.891)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+        <line id="Line_108" data-name="Line 108" y1="1.969" x2="7.084" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+        <line id="Line_109" data-name="Line 109" x2="7.084" y2="1.969" transform="translate(0 11.813)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+      </g>
+      <g id="Group_4624" data-name="Group 4624" transform="translate(12.73 3.438)">
+        <line id="Line_110" data-name="Line 110" x1="7.084" transform="translate(0 6.891)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+        <line id="Line_111" data-name="Line 111" x1="7.084" y1="1.969" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+        <line id="Line_112" data-name="Line 112" x1="7.084" y2="1.969" transform="translate(0 11.813)" fill="none" stroke="#070606" stroke-linejoin="round" stroke-width="0.75"/>
+      </g>
+    </g>
+  </g>
+</svg>

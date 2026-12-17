@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /wp-admin/
+Disallow: /api/
+Disallow: /thankyou
+
+Sitemap: https://exoticahousing.in/sitemap.xml
