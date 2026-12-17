@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -9,11 +9,25 @@ import RevealObserver from "@/components/layout/RevealObserver";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
+/* Same fonts as the live exoticahousing.in site */
+const benton = localFont({
   variable: "--font-main",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
+  src: [
+    { path: "./fonts/BentonSans-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/BentonSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/BentonSans-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/BentonSans-Bold.woff2", weight: "700", style: "normal" },
+  ],
+});
+
+const freight = localFont({
+  variable: "--font-head",
+  display: "swap",
+  src: [
+    { path: "./fonts/Freight-BigLight.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Freight-BigBold.woff2", weight: "700", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -39,7 +53,7 @@ const GTM_ID = "GTM-K8WFXC2";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={montserrat.variable} suppressHydrationWarning>
+    <html lang="en" className={`${benton.variable} ${freight.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
