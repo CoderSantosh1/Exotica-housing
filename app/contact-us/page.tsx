@@ -1,3 +1,4 @@
+import { splitNode } from "@/components/motion/split";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { Hl, Label, Section, SectionHead } from "@/components/ui";
 import { Map, OfficeCards, PageBanner } from "@/components/sections";
@@ -19,13 +20,13 @@ export default function Contact() {
       </Section>
       <Section tone="white">
         <div className="split2">
-          <div className="reveal">
+          <div data-anim="fade">
             <Label>Enquiry</Label>
-            <h2 className="h-title">Leave Us a <Hl>Message</Hl></h2>
+            <h2 className="h-title" data-anim="words" data-split="1">{splitNode(<>Leave Us a <Hl>Message</Hl></>, "anim")}</h2>
             <p className="prose mt-s">Fill in your details and our team will get back to you shortly.</p>
             <div className="mt-l"><Map src={CONTACT_MAP} title="Exotica Housing office location" /></div>
           </div>
-          <div className="form-card reveal"><EnquiryForm compact idPrefix="cu" /></div>
+          <div className="form-card" data-anim="fade"><EnquiryForm compact idPrefix="cu" /></div>
         </div>
       </Section>
     </>

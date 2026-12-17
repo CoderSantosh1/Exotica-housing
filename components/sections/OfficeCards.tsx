@@ -1,12 +1,12 @@
-import { Mail, Phone, Pin } from "@/components/ui/Icons";
+import { Mail, Phone } from "@/components/ui/Icons";
 import { offices } from "@/lib/content";
 
 export default function OfficeCards() {
   return (
-    <div className="ogrid">
+    <div className="ogrid" data-stagger>
       {offices.map((o, i) => (
-        <article className={`office reveal ${i === 0 ? "office--dark" : ""}`} key={o.title}>
-          <span className="office__icon"><Pin /></span>
+        <article className={`office ${i === 0 ? "office--dark" : ""}`} key={o.title}>
+          <span className="office__n">{String(i + 1).padStart(2, "0")}</span>
           <h3>{o.title}</h3>
           <p>{o.lines.map((l) => <span key={l}>{l}<br /></span>)}</p>
           <div className="office__links">

@@ -24,7 +24,7 @@ export default function About() {
         <AboutCollage
           title={<>A vision. A commitment. <br />A legacy in the <Hl>making.</Hl></>}
           images={[
-            { src: "/images/Exotica-Elegance.webp", alt: "Exotica Elegance residential towers" },
+            { src: "/images/exotica-elegance/banner.webp", pos: "68% 50%", alt: "Exotica Elegance residential towers" },
             { src: "/images/Driven-banner.webp", alt: "Exotica Housing leadership and vision for quality real estate development" },
             { src: "/images/about1hover.webp", alt: "Exotica Housing residential development and community spaces" },
           ]}
@@ -37,7 +37,7 @@ export default function About() {
       </Section>
 
       <Section tone="light">
-        <MediaSplit label="Our Purpose" title={<>Driven by purpose. <br /><Hl>Defined by passion.</Hl></>} image="/images/Driven-banner.webp" alt="Exotica Housing leadership and vision for quality real estate development">
+        <MediaSplit variant="arch" ratio="4 / 4.4" label="Our Purpose" title={<>Driven by purpose. <br /><Hl>Defined by passion.</Hl></>} image="/images/Driven-banner.webp" alt="Exotica Housing leadership and vision for quality real estate development">
           <p className="prose">
             From humble beginnings to iconic landmarks, our journey has been guided by a singular belief, that excellence is not an act, but a habit. Every home we craft is a reflection of this philosophy, blending timeless design with modern sensibilities.
           </p>

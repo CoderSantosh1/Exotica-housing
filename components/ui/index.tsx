@@ -1,3 +1,4 @@
+import { splitNode } from "@/components/motion/split";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "./Icons";
@@ -9,12 +10,16 @@ export function Hl({ children }: { children: ReactNode; star?: boolean }) {
 
 /** Small gold label with a line ("ABOUT US"). */
 export function Label({ children, light = false, center = false }: { children: ReactNode; light?: boolean; center?: boolean }) {
-  return <p className={`label ${light ? "label--light" : ""} ${center ? "label--center" : ""}`}>{children}</p>;
+  return (
+    <p className={`label ${light ? "label--light" : ""} ${center ? "label--center" : ""}`} data-anim="fade">
+      {children}
+    </p>
+  );
 }
 
 export function Title({ as = "h2", children, className = "" }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string; size?: string }) {
   const Tag = as;
-  return <Tag className={`h-title ${className}`}>{children}</Tag>;
+  return <Tag className={`h-title ${className}`} data-anim="words" data-split="1">{splitNode(<>{children}</>, "anim")}</Tag>;
 }
 
 export type BtnVariant = "gold" | "navy" | "outline" | "white" | "glass";
@@ -101,10 +106,10 @@ export function SectionHead({
     <div className={`section-head ${center ? "section-head--center" : ""}`}>
       <div className="section-head__main">
         {label && <Label light={light} center={center}>{label}</Label>}
-        <T className="h-title">{title}</T>
-        {text && <p className="section-head__text">{text}</p>}
+        <T className="h-title" data-anim="words" data-split="1">{splitNode(<>{title}</>, "anim")}</T>
+        {text && <p className="section-head__text" data-anim="fade">{text}</p>}
       </div>
-      {aside && <div className="section-head__aside">{aside}</div>}
+      {aside && <div className="section-head__aside" data-anim="fade">{aside}</div>}
     </div>
   );
 }

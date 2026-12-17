@@ -5,7 +5,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Popups from "@/components/layout/Popups";
 import FloatingActions from "@/components/layout/FloatingActions";
-import RevealObserver from "@/components/layout/RevealObserver";
+import MotionProvider from "@/components/motion/MotionProvider";
+import Preloader from "@/components/motion/Preloader";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f4efe7",
   width: "device-width",
   initialScale: 1,
 };
@@ -73,12 +74,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
         </noscript>
+        <Preloader />
         <Header />
         <main>{children}</main>
         <Footer />
         <FloatingActions />
         <Popups />
-        <RevealObserver />
+        <MotionProvider />
       </body>
     </html>
   );

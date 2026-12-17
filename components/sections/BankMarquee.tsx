@@ -1,14 +1,14 @@
 import { banks } from "@/lib/content";
 import { SectionHead } from "@/components/ui";
 
-/** Banking partner logos, scrolling (full-width section). */
+/** Banking partner logos, slowly scrolling. */
 export default function BankMarquee() {
   return (
-    <section className="section section--light section--tight">
+    <section className="section section--white section--tight banks">
       <div className="container">
-        <SectionHead center label="Banking Partners" title="Empowering dreams with leading financial institutions" />
+        <SectionHead center label="Banking Partners" title={<>Empowering dreams with leading <span className="accent">financial institutions</span></>} />
       </div>
-      <div className="marquee">
+      <div className="marquee" data-anim="fade">
         <div className="marquee__track">
           {[...banks, ...banks].map((b, i) => (
             <div className="marquee__item" key={i} aria-hidden={i >= banks.length}>

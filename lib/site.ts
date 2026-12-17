@@ -55,6 +55,8 @@ export type ResidentialCard = {
   listAlt: string;
   location: string;
   typologies: string;
+  /** CSS object-position for the HD photo crop (default center) */
+  imagePos?: string;
 };
 
 export const residential: ResidentialCard[] = [
@@ -62,9 +64,10 @@ export const residential: ResidentialCard[] = [
     slug: "dreamville",
     name: "Exotica Dreamville",
     href: "/dreamville",
-    homeImage: "/images/Exotica-Dreamville.webp",
+    homeImage: "/images/dreamville/banner.webp",
+    imagePos: "50% 50%",
     homeAlt: "Exotica Dreamville residential project in Ghaziabad",
-    listImage: "/images/project1.jpg",
+    listImage: "/images/dreamville/banner.webp",
     listAlt: "Exotica Housing residential project",
     location: "Sector 16C, Noida Extension",
     typologies: "2 BHK, 2 BHK + Study, 3 BHK, 3 BHK + Study",
@@ -73,9 +76,10 @@ export const residential: ResidentialCard[] = [
     slug: "fresco",
     name: "Exotica Fresco",
     href: "/fresco",
-    homeImage: "/images/Exotica-Fresco.webp",
+    homeImage: "/images/fresco/fresco1.webp",
+    imagePos: "45% 50%",
     homeAlt: "Exotica Fresco residential apartments",
-    listImage: "/images/Exotica-Fresco.jpg",
+    listImage: "/images/fresco/fresco1.webp",
     listAlt: "Exotica Fresco residential project, Sector 137, Noida",
     location: "Sector 137, Noida Expressway",
     typologies: "2 BHK to 4 BHK + Study",
@@ -84,9 +88,10 @@ export const residential: ResidentialCard[] = [
     slug: "exotica-elegance",
     name: "Exotica Elegance",
     href: "/exotica-elegance",
-    homeImage: "/images/Exotica-Elegance.webp",
+    homeImage: "/images/exotica-elegance/banner.webp",
+    imagePos: "68% 50%",
     homeAlt: "Exotica Elegance residential project",
-    listImage: "/images/Exotica-Elegance.jpg",
+    listImage: "/images/exotica-elegance/banner.webp",
     listAlt: "Exotica Elegance residential project by Exotica Housing",
     location: "Ahinsa Khand 2, Indirapuram, Ghaziabad",
     typologies: "2 BHK, 3 BHK & 4 BHK",
@@ -95,9 +100,10 @@ export const residential: ResidentialCard[] = [
     slug: "exotica-eastern-court",
     name: "Exotica Eastern Court",
     href: "/exotica-eastern-court",
-    homeImage: "/images/Exotica-Eastern-Court.webp",
+    homeImage: "/images/exotica-eastern-court/banner.webp",
+    imagePos: "72% 50%",
     homeAlt: "Exotica Eastern Court residential project",
-    listImage: "/images/Exotica-Eastern-Court.jpg",
+    listImage: "/images/exotica-eastern-court/banner.webp",
     listAlt: "Exotica Eastern Court residential project by Exotica Housing",
     location: "Crossings Republik, Ghaziabad (NH-24)",
     typologies: "2 BHK, 3 BHK & 4 BHK",
@@ -106,9 +112,10 @@ export const residential: ResidentialCard[] = [
     slug: "exotica-east-square",
     name: "Exotica East Square",
     href: "/exotica-east-square",
-    homeImage: "/images/Exotica-East-Square.webp",
+    homeImage: "/images/exotica-east-square/banner.webp",
+    imagePos: "42% 50%",
     homeAlt: "Exotica East Square commercial development",
-    listImage: "/images/exotica-east-square-16.webp",
+    listImage: "/images/exotica-east-square/banner.webp",
     listAlt: "Exotica East Square residential project by Exotica Housing",
     location: "Ahinsa Khand 2, Ghaziabad",
     typologies: "3 BHK & 4 BHK Apartments",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { splitNode } from "@/components/motion/split";
 import Gallery from "@/components/ui/Gallery";
 import { EnquireButton } from "@/components/ui/EnquireButton";
 import { Download } from "@/components/ui/Icons";
@@ -30,13 +31,14 @@ export default function ProjectPage({ slug }: { slug: string }) {
         label={`Residential • ${p.facts.status}`}
         slides={p.banners.map((b) => ({
           desktop: b.d,
-          mobile: b.m,
+          mobile: b.d, // mobile banners are only 400×600, the HD one crops better
           alt: b.alt,
-          title: (
+          title: splitNode(
             <h1 className="hero__title">
               <span className="hero__line hero__line--1">{first}</span>
               <span className="hero__line hero__line--2"><Hl>{rest.join(" ")}</Hl></span>
-            </h1>
+            </h1>,
+            "chars"
           ),
           cta: <EnquireButton>Enquire Now</EnquireButton>,
           meta: <span className="hero__rera">{p.facts.location}</span>,
@@ -61,15 +63,15 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
       <Section tone="light" id="highlights">
         <div className="msplit">
-          <div className="reveal">
+          <div data-anim="fade">
             <Label>{p.locationBlock ? "Location" : "Highlights"}</Label>
             {p.locationBlock ? (
               <>
-                <h2 className="h-title">In the right place. <br /><Hl>Among the right circles.</Hl></h2>
+                <h2 className="h-title" data-anim="words" data-split="1">{splitNode(<>In the right place. <br /><Hl>Among the right circles.</Hl></>, "anim")}</h2>
                 <p className="prose mt-s">{p.locationBlock.text}</p>
               </>
             ) : (
-              <h2 className="h-title">Key <Hl>highlights</Hl></h2>
+              <h2 className="h-title" data-anim="words" data-split="1">{splitNode(<>Key <Hl>highlights</Hl></>, "anim")}</h2>
             )}
             {p.brochure && (
               <div className="row-actions mt-m">
@@ -80,7 +82,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
               </div>
             )}
           </div>
-          <div className="card-box reveal">
+          <div className="card-box" data-anim="fade">
             <Checklist items={[`Location: ${p.facts.location}`, `Typologies: ${p.facts.typologies}`, `Status: ${p.facts.status}`, ...p.highlights]} />
           </div>
         </div>
@@ -97,7 +99,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
       {p.layout && (
         <Section tone="light" id="layout">
           <SectionHead center label="Master Plan" title="Layout Plan" aside={<Pill href={p.layout.full} variant="outline" external>View full plan</Pill>} />
-          <a href={p.layout.full} target="_blank" rel="noopener noreferrer" className="plan reveal">
+          <a href={p.layout.full} target="_blank" rel="noopener noreferrer" className="plan" data-anim="fade">
             <Image src={p.layout.img} alt={p.layout.alt} width={1600} height={1000} sizes="(max-width: 1300px) 100vw, 1240px" style={{ width: "100%", height: "auto" }} />
           </a>
           {p.layout.legend && (
@@ -111,7 +113,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
       {p.video && (
         <Section tone="white" id="video">
           <SectionHead center label="Watch" title="Project Video" />
-          <div className="vtile vtile--lg reveal">
+          <div className="vtile vtile--lg" data-anim="fade">
             <iframe src={p.video} title={`${p.name} video`} loading="lazy" allowFullScreen />
           </div>
         </Section>

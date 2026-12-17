@@ -15,7 +15,8 @@ export const stats = [
 export const focus = [
   {
     href: "/residential",
-    img: "/images/Exotica-Dreamville.webp",
+    img: "/images/dreamville/Exotica-Dreamville.webp",
+    pos: "50% 50%",
     alt: "Exotica Dreamville residential towers",
     icon: "/images/icon1.svg",
     pre: "Residential",
@@ -33,7 +34,8 @@ export const focus = [
   },
   {
     href: "/csr",
-    img: "/images/slide1.webp",
+    img: "/images/web-csr-banner.webp",
+    pos: "72% 50%",
     alt: "Community welfare activity organised by Exotica Housing",
     icon: "/images/icon2.svg",
     pre: "Corporate Social",

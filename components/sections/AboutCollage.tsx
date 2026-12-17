@@ -1,10 +1,37 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Children, Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { Label } from "@/components/ui";
+import RoundBadge from "@/components/motion/RoundBadge";
+import Counter from "@/components/motion/Counter";
+import { splitNode } from "@/components/motion/split";
 
-type Img = { src: string; alt: string };
+type Img = { src: string; alt: string; pos?: string };
 
-/** About block: text + three-image collage with navy block (reference "About Us"). */
+/** Replaces the first <br /> of the title with an inline rounded image ("pill"). */
+function withPill(node: ReactNode, pill: ReactNode, st = { done: false }): ReactNode {
+  if (Array.isArray(node)) return node.map((c, k) => <Fragment key={k}>{withPill(c, pill, st)}</Fragment>);
+  if (isValidElement(node)) {
+    if (node.type === "br" && !st.done) {
+      st.done = true;
+      return <> {pill} </>;
+    }
+    const el = node as ReactElement<{ children?: ReactNode }>;
+    if (el.props.children === undefined) return el;
+    return cloneElement(el, undefined, withPill(el.props.children, pill, st));
+  }
+  return node;
+}
+
+/**
+ * About section (home + about page) — editorial layout:
+ *  - big heading with a small rounded photo that opens inside the sentence
+ *  - tall arched photo revealed by a lifting gold curtain, slow zoom on scroll
+ *  - rotating "Since 2005" badge on the photo edge
+ *  - paragraph words light up while scrolling, stats with self-drawing lines
+ *  - wide photo that slides open from the left
+ *  - giant outline "Since 2005" moving sideways in the background
+ * images: [0] = tall arched photo, [1] = small photo in the heading, [2] = wide photo
+ */
 export default function AboutCollage({
   label = "About Us",
   title,
@@ -19,39 +46,64 @@ export default function AboutCollage({
   as?: "h1" | "h2";
 }) {
   const T = as;
+  const pill = (
+    <span className="ab__pill" data-pill aria-hidden="true">
+      <Image src={images[1].src} alt="" fill quality={90} sizes="240px" style={{ objectPosition: images[1].pos }} />
+    </span>
+  );
   return (
-    <div className="about2__grid">
-      <div className="reveal">
+    <div className="ab">
+      <div className="ab__bgword" data-drift aria-hidden="true">Since 2005 ✦ Since 2005</div>
+
+      <div className="ab__head">
         <Label>{label}</Label>
-        <T className="h-title">{title}</T>
-        <div className="about2__body">{children}</div>
+        <T className="ab__title" data-anim="words" data-split="1">{splitNode(<>{withPill(title, pill)}</>, "anim")}</T>
       </div>
-      <div className="collage reveal">
-        <span className="collage__bg" />
-        <span className="collage__frame" />
-        <div className="collage__main"><Image src={images[0].src} alt={images[0].alt} fill sizes="(max-width: 900px) 70vw, 34vw" /></div>
-        <div className="collage__s1"><Image src={images[1].src} alt={images[1].alt} fill sizes="(max-width: 900px) 45vw, 20vw" /></div>
-        <div className="collage__s2"><Image src={images[2].src} alt={images[2].alt} fill sizes="(max-width: 900px) 40vw, 16vw" /></div>
+
+      <div className="ab__grid">
+        <div className="ab__media">
+          <figure className="ab__main" data-curtain>
+            <div className="ab__zoom" data-parallax="0.12">
+              <Image src={images[0].src} alt={images[0].alt} fill priority quality={90} sizes="(max-width: 900px) 90vw, 42vw" style={{ objectPosition: images[0].pos }} />
+            </div>
+            <span className="ab__curtain" />
+          </figure>
+          <div className="ab__badge" data-badge>
+            <RoundBadge />
+          </div>
+        </div>
+
+        <div className="ab__text">
+          <div className="ab__body" data-anim="highlight">
+            {Children.map(children, (c) => (isValidElement(c) && c.type === "p" ? splitNode(c, "words") : null))}
+          </div>
+          <div className="ab__rest">{Children.map(children, (c) => (isValidElement(c) && c.type === "p" ? null : c))}</div>
+          <figure className="ab__wide" data-wipe>
+            <div className="ab__zoom" data-parallax="0.1">
+              <Image src={images[2].src} alt={images[2].alt} fill quality={90} sizes="(max-width: 900px) 90vw, 48vw" style={{ objectPosition: images[2].pos }} />
+            </div>
+          </figure>
+        </div>
       </div>
     </div>
   );
 }
 
-/** Round-icon feature list used inside AboutCollage. */
+/** Stats with counting numbers and lines that draw themselves. "20+" counts 0→20 and keeps "+". */
 export function IconList({ items }: { items: { icon: string; strong?: string; text: string }[] }) {
   return (
-    <ul className="iconlist">
-      {items.map((s) => (
-        <li key={s.text}>
-          <span className="iconlist__icon">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.icon} alt="" width={24} height={24} />
-          </span>
-          <span>
-            {s.strong && <b>{s.strong}</b>} {s.text}
-          </span>
-        </li>
-      ))}
+    <ul className="stats" data-inview>
+      {items.map((s, k) => {
+        const m = (s.strong ?? "").match(/^(\d+)(.*)$/);
+        return (
+          <li key={s.text} style={{ "--d": `${k * 0.12}s` } as React.CSSProperties}>
+            <span className="stats__num">
+              {m ? <><Counter value={m[1]} /><sup>{m[2]}</sup></> : s.strong}
+            </span>
+            <span className="stats__label">{s.text}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }

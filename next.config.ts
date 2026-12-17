@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // allow quality={90} on big photos (default only allows 75)
+  images: { qualities: [75, 90] },
   partialPrefetching: true,
   // Trailing slashes are handled in proxy.ts so /exotica-one32/ keeps its slash (as on the live site)
   skipTrailingSlashRedirect: true,

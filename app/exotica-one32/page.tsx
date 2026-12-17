@@ -1,3 +1,4 @@
+import { splitNode } from "@/components/motion/split";
 import { EnquireButton } from "@/components/ui/EnquireButton";
 import { Check } from "@/components/ui/Icons";
 import { Hl, Label, Pill, Section, SectionHead } from "@/components/ui";
@@ -58,9 +59,9 @@ export default function One32() {
 
       <Section tone="light">
         <div className="faq-layout">
-          <div className="reveal sticky-lg">
+          <div className="sticky-lg" data-anim="fade">
             <Label>FAQ</Label>
-            <h2 className="h-title">Frequently Asked Questions about Buying an Office in <Hl>Exotica one32</Hl> Noida</h2>
+            <h2 className="h-title" data-anim="words" data-split="1">{splitNode(<>Frequently Asked Questions about Buying an Office in <Hl>Exotica one32</Hl> Noida</>, "anim")}</h2>
           </div>
           <FaqList items={one32Faqs} />
         </div>

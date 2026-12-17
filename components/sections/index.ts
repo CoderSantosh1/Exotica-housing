@@ -6,6 +6,7 @@ export { default as Intro } from "./Intro";
 export { default as MediaSplit } from "./MediaSplit";
 export { default as AboutCollage, IconList } from "./AboutCollage";
 export { default as FocusCards } from "./FocusCards";
+export { default as FocusPanels } from "./FocusPanels";
 export { default as FeatureCards } from "./FeatureCards";
 export { default as PropertyCards } from "./PropertyCards";
 export { default as AwardCards } from "./AwardCards";

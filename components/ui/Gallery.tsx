@@ -51,7 +51,7 @@ export default function Gallery({
   return (
     <>
       {cover ? (
-        <button type="button" className={`gitem reveal ${className}`} onClick={() => setIdx(0)} aria-label={`Open ${cover.title || cover.alt}`}>
+        <button type="button" className={`gitem gitem--cover ${className}`} onClick={() => setIdx(0)} aria-label={`Open ${cover.title || cover.alt}`}>
           <div className="gitem__img">
             <Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
             <span className="gitem__zoom"><ArrowUpRight /></span>
@@ -59,9 +59,9 @@ export default function Gallery({
           <div className="gitem__cap">{cover.title}<small>{cover.sub ?? `${items.length} photos`}</small></div>
         </button>
       ) : (
-      <div className={`gallery ${cols !== 4 ? `gallery--${cols}` : ""} ${className}`}>
+      <div className={`gallery ${cols !== 4 ? `gallery--${cols}` : ""} ${className}`} data-stagger>
         {items.map((it, i) => (
-          <button key={it.src + i} type="button" className="gitem reveal" onClick={() => setIdx(i)} aria-label={`Open ${it.title || it.alt}`}>
+          <button key={it.src + i} type="button" className="gitem" onClick={() => setIdx(i)} aria-label={`Open ${it.title || it.alt}`}>
             <div className={`gitem__img ${contain ? "gitem__img--contain" : ""}`} style={ratio ? { aspectRatio: ratio } : undefined}>
               <Image src={it.src} alt={it.alt} fill sizes="(max-width: 700px) 50vw, (max-width: 980px) 33vw, 25vw" />
               <span className="gitem__zoom"><ArrowUpRight /></span>
@@ -78,7 +78,7 @@ export default function Gallery({
       )}
 
       {current && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={current.title || current.alt} onClick={(e) => e.target === e.currentTarget && close()}>
+        <div className="lightbox" data-lenis-prevent role="dialog" aria-modal="true" aria-label={current.title || current.alt} onClick={(e) => e.target === e.currentTarget && close()}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="lightbox__img" src={current.full || current.src} alt={current.alt} />
           <button className="round-btn lightbox__close" onClick={close} aria-label="Close"><Close /></button>

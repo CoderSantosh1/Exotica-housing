@@ -1,3 +1,4 @@
+import { splitNode } from "@/components/motion/split";
 import type { ReactNode } from "react";
 import { Label } from "@/components/ui";
 
@@ -6,11 +7,14 @@ export default function Intro({ label, title, children, as = "h2" }: { label?: s
   const T = as;
   return (
     <div className="intro">
-      <div className="reveal">
+      <div>
         {label && <Label>{label}</Label>}
-        <T className="h-title">{title}</T>
+        <T className="h-title" data-anim="words" data-split="1">{splitNode(<>{title}</>, "anim")}</T>
       </div>
-      <div className="intro__text prose reveal">{children}</div>
+      <div className="intro__text prose" data-anim="fade">
+        <span className="intro__rule" data-anim="line" />
+        {children}
+      </div>
     </div>
   );
 }

@@ -28,7 +28,7 @@ export default function SitemapPage() {
       <Section tone="light">
         <div className="sitemap-grid">
           {groups.map((g) => (
-            <div key={g.title} className="reveal">
+            <div key={g.title} data-anim="fade">
               <h2><Link href={g.href}>{g.title}</Link></h2>
               {g.items.length > 0 && (
                 <ul>{g.items.map((i) => <li key={i.href}>{i.href.includes("?") ? <a href={i.href}>{i.label}</a> : <Link href={i.href}>{i.label}</Link>}</li>)}</ul>

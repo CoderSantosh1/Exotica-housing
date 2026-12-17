@@ -36,7 +36,7 @@ export default function Popups() {
 
   useEffect(() => {
     if (!hasCookie(COOKIE)) {
-      const t = window.setTimeout(() => setDisclaimer(true), 1000);
+      const t = window.setTimeout(() => setDisclaimer(true), document.documentElement.classList.contains("is-loaded") ? 800 : 2400);
       return () => window.clearTimeout(t);
     }
     scheduleLead();
@@ -105,7 +105,7 @@ export default function Popups() {
             <div className="lead-head">
               <h2 id="lead-title">We will answer all your questions</h2>
             </div>
-            <div className="modal__body">
+            <div className="modal__body" data-lenis-prevent>
               <EnquiryForm compact idPrefix="lp" />
             </div>
           </div>

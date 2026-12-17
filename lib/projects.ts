@@ -127,7 +127,7 @@ export const projects: Record<string, Project> = {
     slug: "exotica-east-square",
     name: "EXOTICA EAST SQUARE",
     title: "Discover Exotica East Square, a residential project by Exotica Housing. Explore project details, features, and location information to learn more about the community.",
-    banners: [{ d: "/images/exotica-east-square-16.webp", m: "/images/Exotica-East-Square.webp", alt: "Exotica East Square residential project by Exotica Housing" }],
+    banners: [{ d: "/images/exotica-east-square/banner.webp", m: "/images/exotica-east-square/banner.webp", alt: "Exotica East Square residential project by Exotica Housing" }],
     headline: "A premium address in the heart of Ghaziabad",
     about: "Crafted for those who value space and serenity, East Square in Ahinsa Khand 2 offers spacious 3 and 4 BHK homes with premium specifications. Surrounded by established infrastructure and lifestyle conveniences, this address is where refined living meets everyday comfort.",
     facts: { location: "Ahinsa Khand 2, Ghaziabad", typologies: "3 BHK & 4 BHK Apartments", status: "Delivered" },

@@ -1,3 +1,4 @@
+import { splitNode } from "@/components/motion/split";
 import { EnquireButton } from "@/components/ui/EnquireButton";
 import { ArrowRight, Check } from "@/components/ui/Icons";
 import { Hl, Pill, Section, SectionHead } from "@/components/ui";
@@ -7,7 +8,7 @@ import {
   BankMarquee,
   ContactSection,
   FeatureCards,
-  FocusCards,
+  FocusPanels,
   HeroSlider,
   IconList,
   MediaSplit,
@@ -19,6 +20,7 @@ import {
 import { awards, focus, one32Highlights, stats, testimonials } from "@/lib/content";
 import { events, residential, RERA_ONE32 } from "@/lib/site";
 import Link from "next/link";
+import TextMarquee from "@/components/motion/TextMarquee";
 
 export const metadata = {
   title: "Top builder in Sector 63 Noida - Exotica Housing",
@@ -29,51 +31,52 @@ export const metadata = {
   openGraph: { url: "/", title: "Top builder in Sector 63 Noida - Exotica Housing" },
 };
 
-function HeroTitle({ a, b }: { a: string; b: string }) {
-  return (
+// Hero titles are split into letters here, on the server, so the letter animation
+// never causes a hydration mismatch.
+function heroTitle(a: string, b: string) {
+  return splitNode(
     <p className="hero__title">
       <span className="hero__line hero__line--1">{a}</span>
       <span className="hero__line hero__line--2">
         It&apos;s our <Hl>{b}</Hl>
       </span>
-    </p>
+    </p>,
+    "chars"
   );
 }
 
 const enquire = <EnquireButton>Enquire Now</EnquireButton>;
 
+
 const slides: HeroSlide[] = [
-  { desktop: "/images/banner1.webp", mobile: "/images/bn-m1.webp", alt: "Banner Image", title: <HeroTitle a="Marvellous." b="identity" />, cta: enquire },
-  { desktop: "/images/banner2.webp", mobile: "/images/bn-m2.webp", alt: "Banner Image", title: <HeroTitle a="Grandeur." b="legacy" />, cta: enquire },
-  { desktop: "/images/banner3.webp", mobile: "/images/bn-m3.webp", alt: "Banner Image", title: <HeroTitle a="Exclusivity." b="signature" />, cta: enquire },
-  {
-    desktop: "/images/Banner-one32-23.webp",
-    mobile: "/images/one32/Mobile-Banner-one32.webp",
-    alt: "Exotica One32 banner",
-    title: (
-      <p className="hero__title hero__title--long">
-        <span className="hero__line hero__line--1">A masterpiece of</span>
-        <span className="hero__line hero__line--2"><Hl>Business architecture</Hl></span>
-      </p>
-    ),
-    cta: <Pill href="/exotica-one32/">Get to know more</Pill>,
-    // meta: <span className="hero__rera">RERA Registration No. {RERA_ONE32}</span>,
-  },
+  { desktop: "/images/banner1.webp", mobile: "/images/bn-m1.webp", alt: "Banner Image", title: heroTitle("Marvellous.", "identity"), cta: enquire },
+  { desktop: "/images/banner2.webp", mobile: "/images/bn-m2.webp", alt: "Banner Image", title: heroTitle("Grandeur.", "legacy"), cta: enquire },
+  { desktop: "/images/banner3.webp", mobile: "/images/bn-m3.webp", alt: "Banner Image", title: heroTitle("Exclusivity.", "signature"), cta: enquire },
 ];
 
 export default function Home() {
   return (
     <>
-      <HeroSlider slides={slides} label="Creating Space for Life" />
+      <HeroSlider
+        slides={slides}
+        label="Creating Space for Life"
+        video={{
+          src: "/video/Commercial.mp4",
+          mobileSrc: "/video/Commercial-m.mp4",
+          poster: "/images/hero-video-poster.webp",
+          mobilePoster: "/images/hero-video-poster-m.webp",
+        }}
+      />
+      <TextMarquee words={["Marvellous", "Grandeur", "Exclusivity", "Creating Space for Life", "Since 2005"]} />
 
       <Section tone="white" className="about2">
         <AboutCollage
           as="h1"
           title={<>Welcome to the <br />world of <Hl>Exotica.</Hl></>}
           images={[
-            { src: "/images/Exotica-Elegance.webp", alt: "Exotica Elegance residential towers by Exotica Housing" },
+            { src: "/images/fresco/fresco.webp", pos: "36% 50%", alt: "Exotica Fresco residential towers and entrance by Exotica Housing" },
             { src: "/images/about-banner.webp", alt: "Luxury living room and balcony view in an Exotica home" },
-            { src: "/images/Exotica-Fresco.webp", alt: "Exotica Fresco apartments with green open spaces" },
+            { src: "/images/dreamville/banner.webp", alt: "Exotica Dreamville apartments with green open spaces" },
           ]}
         >
           <p className="prose">
@@ -85,8 +88,22 @@ export default function Home() {
       </Section>
 
       <Section tone="light">
-        <SectionHead center label="What We Do" title="Our Main Focus" text="From landmark homes to future-ready business spaces and the communities around them, this is where Exotica puts its heart." />
-        <FocusCards items={focus.map((f) => ({ ...f, title: `${f.pre} ${f.title}` }))} />
+        <SectionHead
+          label="What We Do"
+          title={<>Our Main <Hl>Focus</Hl></>}
+          aside={<p className="focus-intro">From landmark homes to future-ready business spaces and the communities around them, this is where Exotica puts its heart.</p>}
+        />
+        <FocusPanels
+          items={focus.map((f, i) => ({
+            href: f.href,
+            img: f.img,
+            pos: f.pos,
+            alt: f.alt,
+            tag: ["Homes & Living", "Business Spaces", "Community"][i],
+            title: `${f.pre} ${f.title}`,
+            text: f.text,
+          }))}
+        />
       </Section>
 
       <Section tone="white">
@@ -95,6 +112,9 @@ export default function Home() {
           title={<>Exotica One32, <br /><Hl>Sector 132 Noida</Hl></>}
           image="/images/Banner-one32-23.webp"
           alt="Exotica One32 premium office spaces, Noida Expressway"
+          variant="arch"
+          ratio="4 / 4.6"
+          caption="Exotica One32 — Sector 132, Noida Expressway"
         >
           <p className="prose">
             A new chapter in commercial excellence is unfolding as Exotica’s iconic commercial destination is on the horizon. Strategically located and designed for the future, this is where aspirations will find their stage.
@@ -104,7 +124,8 @@ export default function Home() {
             <span className="rera-chip"><Check /> RERA No. {RERA_ONE32}</span>
           </div>
         </MediaSplit>
-        <FeatureCards overlap items={one32Highlights.map((c) => ({ icon: c.icon, title: c.t, text: c.d }))} />
+        <div className="mt-xl" />
+        <FeatureCards items={one32Highlights.map((c) => ({ icon: c.icon, title: c.t, text: c.d }))} />
       </Section>
 
       <Section tone="light">
