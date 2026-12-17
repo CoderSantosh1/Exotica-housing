@@ -5,7 +5,7 @@ import { Label } from "@/components/ui";
 import { contact } from "@/lib/site";
 import { Mail, Phone } from "@/components/ui/Icons";
 
-/** Dark enquiry block used at the end of pages. */
+/** Enquiry block used at the end of pages. */
 export default function ContactSection({
   title = (
     <>
@@ -22,10 +22,10 @@ export default function ContactSection({
   idPrefix?: string;
 }) {
   return (
-    <section className="section section--dark contact-sec" id={id}>
+    <section className="section contact-sec" id={id}>
       <div className="container split2">
         <div>
-          <Label light>Contact Us</Label>
+          <Label>Contact Us</Label>
           <h2 className="h-title" data-anim="words" data-split="1">{splitNode(<>{title}</>, "anim")}</h2>
           <p className="prose mt-s" data-anim="fade">{text}</p>
           <ul className="contact-mini" data-stagger>
@@ -34,7 +34,7 @@ export default function ContactSection({
           </ul>
         </div>
         <div className="contact-sec__form" data-anim="fade">
-          <EnquiryForm dark compact idPrefix={idPrefix} />
+          <EnquiryForm compact idPrefix={idPrefix} />
         </div>
       </div>
     </section>

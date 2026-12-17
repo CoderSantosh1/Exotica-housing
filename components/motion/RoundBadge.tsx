@@ -1,5 +1,5 @@
 /** Rotating circular text badge (pure SVG + CSS). */
-export default function RoundBadge({ text = "Creating Space for Life • Since 2005 • ", center = "E", className = "" }: { text?: string; center?: string; className?: string }) {
+export default function RoundBadge({ text = "Creating Space for Life • Since 2005 • ", center = "2005", className = "" }: { text?: string; center?: string; className?: string }) {
   return (
     <div className={`rbadge ${className}`} aria-hidden="true">
       <svg viewBox="0 0 200 200">
