@@ -755,10 +755,10 @@ html.motion-off [data-panels] > .fpanel { clip-path: none; }
 @media (max-width: 900px) { .split2 { grid-template-columns: 1fr; } }
 .contact-sec { overflow: hidden; background: var(--cream); color: var(--ink); }
 .contact-sec::before { content: ""; position: absolute; width: 700px; height: 700px; right: -260px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(176,138,87,.14), transparent 65%); pointer-events: none; }
-.contact-sec__form { position: relative; padding: clamp(22px, 2.8vw, 34px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: 0 24px 70px -50px rgba(26,24,20,.25); }
-.contact-sec__form .form { gap: 15px; }
-.contact-sec__form .field input, .contact-sec__form .field textarea { padding-top: 9px; padding-bottom: 9px; }
-.contact-sec__form .field textarea { min-height: 64px; }
+.contact-sec__form { position: relative; padding: clamp(22px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: 0 24px 70px -50px rgba(26,24,20,.25); }
+.contact-sec__form .form { gap: 13px; }
+.contact-sec__form .field input, .contact-sec__form .field textarea { padding-top: 8px; padding-bottom: 8px; }
+.contact-sec__form .field textarea { height: 72px; min-height: 72px; }
 .contact-mini { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 16px; }
 .contact-mini li { display: flex; align-items: center; gap: 16px; }
 .contact-mini span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--gold-dark); }
