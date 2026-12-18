@@ -887,8 +887,25 @@ html.motion-off [data-panels] > .fpanel { clip-path: none; }
 
 /* ---------- Modals ---------- */
 .modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15,14,12,.7); backdrop-filter: blur(6px); animation: fade .4s ease; }
+.modal--side { align-items: flex-start; justify-content: flex-end; padding: 76px 24px 24px; background: transparent; backdrop-filter: none; pointer-events: none; }
 .modal__box { position: relative; width: 100%; max-width: 780px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--ivory); animation: rise .6s var(--ease); }
 .modal__box--sm { max-width: 500px; }
+.modal--side .modal__box--sm { width: min(380px, calc(100vw - 32px)); max-width: none; max-height: min(82dvh, 700px); border-radius: var(--radius-lg); box-shadow: 0 24px 80px rgba(20,19,16,.22); pointer-events: auto; animation: drawerIn .45s var(--ease) both; }
+.modal--side .modal__body { flex: 0 1 auto; align-content: start; padding: 14px 24px 20px; overflow-y: auto; }
+.modal--side .lead-head { padding: 20px 64px 16px 24px; }
+.modal--side .lead-head h2 { font-size: 27px; }
+.modal--side .form { gap: 11px; }
+.modal--side .form__row { gap: 11px; }
+.modal--side .field input, .modal--side .field textarea { padding-top: 7px; padding-bottom: 7px; }
+.modal--side .field textarea { height: 54px; min-height: 54px; }
+.modal--side .agree { font-size: 11px; }
+.modal--side .btn { min-height: 44px; padding-top: 11px; padding-bottom: 11px; }
+@keyframes drawerIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+@media (max-width: 640px) {
+  .modal--side { align-items: flex-end; padding: 12px; }
+  .modal--side .modal__box--sm { width: min(380px, 100%); max-height: min(78dvh, 680px); animation: drawerUp .45s var(--ease) both; }
+  @keyframes drawerUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+}
 .modal__head { padding: 26px 30px 16px; border-bottom: 1px solid var(--line); }
 .modal__head h2 { font-family: var(--f-head); font-weight: 300; font-size: 32px; color: var(--ink); }
 .modal__body { display: grid; gap: 12px; padding: 22px 30px; overflow-y: auto; font-size: 14px; color: var(--muted); }

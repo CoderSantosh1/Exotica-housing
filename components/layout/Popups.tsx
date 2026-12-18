@@ -55,8 +55,7 @@ export default function Popups() {
   }
 
   useEffect(() => {
-    const anyOpen = disclaimer || lead;
-    document.documentElement.style.overflow = anyOpen ? "hidden" : "";
+    document.documentElement.style.overflow = disclaimer ? "hidden" : "";
     if (!lead) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLead(false);
     window.addEventListener("keydown", onKey);
@@ -97,7 +96,7 @@ export default function Popups() {
       )}
 
       {lead && !disclaimer && (
-        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="lead-title" onClick={(e) => e.target === e.currentTarget && setLead(false)}>
+        <div className="modal modal--side" role="dialog" aria-modal="false" aria-labelledby="lead-title">
           <div className="modal__box modal__box--sm">
             <button className="modal__close" aria-label="Close" onClick={() => setLead(false)}>
               <Close />
