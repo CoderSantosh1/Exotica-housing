@@ -1,5 +1,5 @@
 /** Minimal numbered features with hairlines; a gold line grows on hover. */
-export type FeatureItem = { icon?: string; title: string; text?: string; num?: string };
+import type { FeatureItem } from "@/lib/types";
 
 export default function FeatureCards({ items, cols = 4 }: { items: FeatureItem[]; cols?: 2 | 3 | 4; overlap?: boolean }) {
   return (

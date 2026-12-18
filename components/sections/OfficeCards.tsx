@@ -1,5 +1,5 @@
 import { Mail, Phone } from "@/components/ui/Icons";
-import { offices } from "@/lib/content";
+import { offices } from "@/lib/data/contact";
 
 export default function OfficeCards() {
   return (

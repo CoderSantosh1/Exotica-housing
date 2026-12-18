@@ -1,7 +1,7 @@
 import { Hl, Section, SectionHead } from "@/components/ui";
 import { BankMarquee, ContactSection, PageBanner, PropertyCards, TestimonialCards } from "@/components/sections";
-import { testimonials } from "@/lib/content";
-import { residential } from "@/lib/site";
+import { testimonials } from "@/lib/data/home";
+import { residential } from "@/lib/data/site";
 
 export const metadata = {
   title: "Residential Projects in Noida & NCR | Exotica Housing",

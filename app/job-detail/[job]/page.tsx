@@ -4,7 +4,7 @@ import CareerForm from "@/components/forms/CareerForm";
 import { Hl, Label, Section } from "@/components/ui";
 import { Checklist, PageBanner } from "@/components/sections";
 import { Briefcase, Clock, Pin } from "@/components/ui/Icons";
-import { jobs } from "@/lib/jobs";
+import { jobs } from "@/lib/data/jobs";
 
 export function generateStaticParams() {
   return jobs.map((j) => ({ job: j.slug }));

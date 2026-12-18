@@ -3,8 +3,8 @@ import { EnquireButton } from "@/components/ui/EnquireButton";
 import { Check } from "@/components/ui/Icons";
 import { Hl, Label, Pill, Section, SectionHead } from "@/components/ui";
 import { Checklist, ContactSection, CtaBand, FaqList, FeatureCards, MediaSplit, PageBanner } from "@/components/sections";
-import { one32Advantages, one32Buyers, one32Faqs, one32Features } from "@/lib/content";
-import { RERA_ONE32 } from "@/lib/site";
+import { one32Advantages, one32Buyers, one32Faqs, one32Features } from "@/lib/data/one32";
+import { RERA_ONE32 } from "@/lib/data/site";
 
 export const metadata = {
   title: { absolute: "Exotica one32 | Premium Office Spaces" },
@@ -42,19 +42,19 @@ export default function One32() {
 
       <Section tone="light">
         <SectionHead center label="Why Exotica one32" title={<>Unmatched Advantages of Owning an Office in <Hl>Exotica one32</Hl> Noida</>} />
-        <FeatureCards cols={3} items={one32Advantages.map((a) => ({ icon: a.icon, title: a.t, text: a.d }))} />
+        <FeatureCards cols={3} items={one32Advantages} />
       </Section>
 
       <Section tone="white">
         <MediaSplit reverse ratio="4 / 4.4" label="Who should buy" title={<>Who Should Buy an Office in <Hl>Exotica one32</Hl> Noida?</>} image="/images/service/buy-exo-office01.jpg" alt="Listing">
-          <Checklist items={one32Buyers.map(([b, t]) => `${b.replace(/:$/, "")}: ${t}`)} />
+          <Checklist items={one32Buyers} />
           <p className="prose mt-s">Exotica one32 offers a tailored solution for those who envision their business at the forefront of innovation and success.</p>
         </MediaSplit>
       </Section>
 
       <Section tone="light">
         <SectionHead center label="Features" title={<>Luxury &amp; Smart Features of Exotica one32 <Hl>Office Spaces</Hl></>} />
-        <FeatureCards cols={3} items={one32Features.map(([icon, t]) => ({ icon, title: t }))} />
+        <FeatureCards cols={3} items={one32Features} />
       </Section>
 
       <Section tone="white">

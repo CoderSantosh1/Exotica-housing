@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
-export type NewsItem = { href: string; img: string; alt: string; tag: string; date?: string; title: string; text: string; by?: string; external?: boolean; contain?: boolean; cta?: string };
+import type { NewsItem } from "@/lib/types";
 
 /**
  * News & events — image-first cards.

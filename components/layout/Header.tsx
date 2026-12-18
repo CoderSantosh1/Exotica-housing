@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { contact, mainNav } from "@/lib/site";
+import { contact, mainNav } from "@/lib/data/site";
 import { ArrowUpRight, Close } from "@/components/ui/Icons";
 import { EnquireButton } from "@/components/ui/EnquireButton";
 

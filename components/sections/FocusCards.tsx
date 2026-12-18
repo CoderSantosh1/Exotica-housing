@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
-export type FocusItem = { href?: string; img: string; alt: string; icon?: string; title: string; text: string; cta?: string };
+import type { ImageCard as FocusItem } from "@/lib/types";
 
 /** Tall image cards: number, title on the image, text slides up on hover. */
 export default function FocusCards({ items, cols = 3 }: { items: FocusItem[]; cols?: 2 | 3 }) {

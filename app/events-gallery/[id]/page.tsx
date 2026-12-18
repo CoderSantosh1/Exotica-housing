@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Gallery from "@/components/ui/Gallery";
 import PageBanner from "@/components/sections/PageBanner";
 import { Hl, Pill, Section, SectionHead } from "@/components/ui";
-import { events } from "@/lib/site";
+import { events } from "@/lib/data/site";
 
 export function generateStaticParams() {
   return events.map((e) => ({ id: e.id }));

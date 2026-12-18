@@ -1,6 +1,8 @@
 import { Hl, Pill, Section, SectionHead } from "@/components/ui";
 import { AboutCollage, AwardCards, BankMarquee, ContactSection, FeatureCards, IconList, MediaSplit, PageBanner, Timeline } from "@/components/sections";
-import { awards, journey, stats } from "@/lib/content";
+import { awards } from "@/lib/data/awards";
+import { aboutImages, journey } from "@/lib/data/about";
+import { stats } from "@/lib/data/home";
 
 export const metadata = {
   title: "About Exotica Housing | Real Estate Developer in Delhi NCR",
@@ -23,16 +25,12 @@ export default function About() {
       <Section tone="white" className="about2">
         <AboutCollage
           title={<>A vision. A commitment. <br />A legacy in the <Hl>making.</Hl></>}
-          images={[
-            { src: "/images/Driven-banner.webp", pos: "65% 50%", alt: "Exotica Housing leadership and vision for quality real estate development" },
-            { src: "/images/about-banner.webp", pos: "50% 50%", alt: "Luxury terrace lounge overlooking the city skyline at sunset" },
-            { src: "/images/about1hover.webp", alt: "Exotica Housing residential development and community spaces" },
-          ]}
+          images={aboutImages}
         >
           <p className="prose">
             At Exotica, we believe a home is not just a structure; it’s a canvas where dreams take shape, families grow, and legacies are built. With each project, we’ve etched our commitment into the skyline of Delhi/NCR, becoming a name synonymous with trust, quality, and refined living.
           </p>
-          <IconList items={stats.map((s) => ({ icon: s.icon, strong: s.num, text: s.label }))} />
+          <IconList items={stats} />
         </AboutCollage>
       </Section>
 
@@ -58,7 +56,7 @@ export default function About() {
 
       <Section tone="light">
         <SectionHead center label="By the numbers" title="Two decades of trust" />
-        <FeatureCards items={stats.map((s) => ({ icon: s.icon, title: `${s.num} ${s.label}`, text: s.text }))} />
+        <FeatureCards items={stats.map((s) => ({ icon: s.icon, title: `${s.value} ${s.label}`, text: s.text }))} />
       </Section>
 
       <Section tone="white">

@@ -2,7 +2,7 @@ import { splitNode } from "@/components/motion/split";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { Hl, Label, Section, SectionHead } from "@/components/ui";
 import { Map, OfficeCards, PageBanner } from "@/components/sections";
-import { CONTACT_MAP } from "@/lib/content";
+import { CONTACT_MAP } from "@/lib/data/contact";
 
 export const metadata = {
   title: "Contact Exotica Housing | Noida Office & Sales Enquiries",

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Label } from "@/components/ui";
 import { splitNode } from "@/components/motion/split";
 
-type Highlight = { icon?: string; title: string; text: string };
+import type { FeatureItem as Highlight } from "@/lib/types";
 
 /**
  * Commercial showcase (home): dark cinematic section.

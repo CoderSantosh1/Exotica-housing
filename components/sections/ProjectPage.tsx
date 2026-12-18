@@ -14,8 +14,8 @@ import Map from "./Map";
 import PropertyCards from "./PropertyCards";
 import ContactSection from "./ContactSection";
 import { Label } from "@/components/ui";
-import { projects, TESTIMONIAL_TEXT, UNIT_NOTE } from "@/lib/projects";
-import { residential } from "@/lib/site";
+import { projects, TESTIMONIAL_TEXT, UNIT_NOTE } from "@/lib/data/projects";
+import { residential } from "@/lib/data/site";
 
 /** One template for all residential project pages (data in lib/projects.ts). */
 export default function ProjectPage({ slug }: { slug: string }) {

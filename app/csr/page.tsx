@@ -1,7 +1,7 @@
 import Gallery from "@/components/ui/Gallery";
 import { Hl, Section, SectionHead } from "@/components/ui";
 import { ContactSection, FeatureCards, FocusCards, Intro, MediaSplit, PageBanner } from "@/components/sections";
-import { csrAlbums, csrAreas, csrObjectives } from "@/lib/content";
+import { csrAlbums, csrAreas, csrObjectives } from "@/lib/data/csr";
 
 export const metadata = {
   title: "Learn about Exotica Housings CSR initiatives and community-focused efforts to support social development and create a positive impact beyond real estate.",
@@ -21,11 +21,11 @@ export default function Csr() {
         <MediaSplit label="Philosophy" title={<>Our CSR <Hl>philosophy</Hl></>} image="/images/csr-philosophy-banner.webp" mobileImage="/images/mob-csr-philosophy-banner.webp" alt="Exotica Housing CSR philosophy banner">
           <p className="prose">Fostering a culture of empathy, accountability, and continuous learning, Exotica’s CSR policy reflects our belief in creating shared value, uplifting the underserved, and making a meaningful change across society.</p>
         </MediaSplit>
-        <FeatureCards overlap cols={3} items={csrObjectives.map((o, i) => ({ icon: o.icon, title: `Objective 0${i + 1}`, text: o.text }))} />
+        <FeatureCards overlap cols={3} items={csrObjectives} />
       </Section>
       <Section tone="white">
         <SectionHead center label="Impact" title="Key Areas of Impact" />
-        <FocusCards items={csrAreas.map((a) => ({ img: a.img, alt: a.alt, title: a.t, text: a.d }))} />
+        <FocusCards items={csrAreas} />
       </Section>
       <Section tone="light">
         <SectionHead center label="Partnerships" title="Implementation & Partnerships" text="Exotica collaborates with a diverse set of partners, including government bodies, NGOS, academic institutions, and registered societies to bring expertise, reach, and credibility to every initiative." />

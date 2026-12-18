@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Pin } from "@/components/ui/Icons";
-import { projectFacts } from "@/lib/content";
-import type { ResidentialCard } from "@/lib/site";
+import { projectFacts } from "@/lib/data/projects";
+import type { ResidentialCard } from "@/lib/types";
 
 function Card({ p, image, i }: { p: ResidentialCard; image: "list" | "home"; i: number }) {
   const facts = projectFacts[p.slug];

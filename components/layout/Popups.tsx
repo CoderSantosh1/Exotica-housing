@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { disclaimerIntro, disclaimerParas } from "@/lib/disclaimer";
+import { disclaimerIntro, disclaimerParas } from "@/lib/data/disclaimer";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { OPEN_ENQUIRY } from "@/components/ui/EnquireButton";
 import { ArrowRight, Close } from "@/components/ui/Icons";

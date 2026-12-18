@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contact } from "@/lib/site";
+import { contact } from "@/lib/data/site";
 
 const WHATSAPP = "918010137137"; // change if the WhatsApp number is different
 

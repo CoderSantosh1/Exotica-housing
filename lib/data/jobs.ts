@@ -1,13 +1,5 @@
-export type Job = {
-  slug: string;
-  title: string;
-  type: string;
-  experience: string;
-  location: string;
-  description: string;
-  responsibilities: { b?: string; t: string }[];
-  skills: string[];
-};
+/* Data only — no JSX. Types: lib/types.ts */
+import type { Job } from "@/lib/types";
 
 export const jobs: Job[] = [
   {

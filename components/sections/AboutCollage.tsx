@@ -4,8 +4,8 @@ import { Label } from "@/components/ui";
 import RoundBadge from "@/components/motion/RoundBadge";
 import Counter from "@/components/motion/Counter";
 import { splitNode } from "@/components/motion/split";
+import type { Img, Stat } from "@/lib/types";
 
-type Img = { src: string; alt: string; pos?: string };
 
 export default function AboutCollage({
   label = "About Us",
@@ -60,17 +60,17 @@ export default function AboutCollage({
 }
 
 /** Stats with counting numbers and lines that draw themselves. "20+" counts 0→20 and keeps "+". */
-export function IconList({ items }: { items: { icon: string; strong?: string; text: string }[] }) {
+export function IconList({ items }: { items: Stat[] }) {
   return (
     <ul className="stats" data-inview>
       {items.map((s, k) => {
-        const m = (s.strong ?? "").match(/^(\d+)(.*)$/);
+        const m = s.value.match(/^(\d+)(.*)$/);
         return (
-          <li key={s.text} style={{ "--d": `${k * 0.12}s` } as React.CSSProperties}>
+          <li key={s.label} style={{ "--d": `${k * 0.12}s` } as React.CSSProperties}>
             <span className="stats__num">
-              {m ? <><Counter value={m[1]} /><sup>{m[2]}</sup></> : s.strong}
+              {m ? <><Counter value={m[1]} /><sup>{m[2]}</sup></> : s.value}
             </span>
-            <span className="stats__label">{s.text}</span>
+            <span className="stats__label">{s.label}</span>
           </li>
         );
       })}

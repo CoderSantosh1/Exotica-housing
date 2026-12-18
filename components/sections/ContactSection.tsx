@@ -2,7 +2,7 @@ import { splitNode } from "@/components/motion/split";
 import type { ReactNode } from "react";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { Label } from "@/components/ui";
-import { contact } from "@/lib/site";
+import { contact } from "@/lib/data/site";
 import { Mail, Phone } from "@/components/ui/Icons";
 
 /** Enquiry block used at the end of pages. */

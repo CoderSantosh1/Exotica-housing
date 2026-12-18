@@ -1,5 +1,7 @@
+import type { JourneyEntry } from "@/lib/types";
+
 /** Journey: centre line draws while scrolling, items alternate sides. */
-export default function Timeline({ items }: { items: { year: string; title: string; body?: string; list?: string[] }[] }) {
+export default function Timeline({ items }: { items: JourneyEntry[] }) {
   return (
     <div className="timeline">
       <span className="timeline__line" aria-hidden="true"><i data-draw /></span>

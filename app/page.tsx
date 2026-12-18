@@ -16,8 +16,9 @@ import {
   TestimonialCards,
   type HeroSlide,
 } from "@/components/sections";
-import { awards, focus, one32Highlights, stats, testimonials } from "@/lib/content";
-import { events, residential, RERA_ONE32 } from "@/lib/site";
+import { awards } from "@/lib/data/awards";
+import { focus, heroSlides, heroVideo, homeAboutImages, homeNews, marqueeWords, one32Highlights, stats, testimonials } from "@/lib/data/home";
+import { residential, RERA_ONE32 } from "@/lib/data/site";
 import Link from "next/link";
 import TextMarquee from "@/components/motion/TextMarquee";
 
@@ -47,11 +48,7 @@ function heroTitle(a: string, b: string) {
 const enquire = <EnquireButton>Enquire Now</EnquireButton>;
 
 
-const slides: HeroSlide[] = [
-  { desktop: "/images/banner1.webp", mobile: "/images/bn-m1.webp", alt: "Banner Image", title: heroTitle("Marvellous.", "identity"), cta: enquire },
-  { desktop: "/images/banner2.webp", mobile: "/images/bn-m2.webp", alt: "Banner Image", title: heroTitle("Grandeur.", "legacy"), cta: enquire },
-  { desktop: "/images/banner3.webp", mobile: "/images/bn-m3.webp", alt: "Banner Image", title: heroTitle("Exclusivity.", "signature"), cta: enquire },
-];
+const slides: HeroSlide[] = heroSlides.map((s) => ({ desktop: s.desktop, mobile: s.mobile, alt: s.alt, title: heroTitle(s.line1, s.accent), cta: enquire }));
 
 export default function Home() {
   return (
@@ -59,29 +56,20 @@ export default function Home() {
       <HeroSlider
         slides={slides}
         label="Creating Space for Life"
-        video={{
-          src: "/video/Commercial.mp4",
-          mobileSrc: "/video/Commercial-m.mp4",
-          poster: "/images/hero-video-poster.webp",
-          mobilePoster: "/images/hero-video-poster-m.webp",
-        }}
+        video={heroVideo}
       />
-      <TextMarquee words={["Marvellous", "Grandeur", "Exclusivity", "Creating Space for Life", "Since 2005"]} />
+      <TextMarquee words={marqueeWords} />
 
       <Section tone="white" className="about2">
         <AboutCollage
           as="h1"
           title={<>Welcome to the <br />world of <Hl>Exotica.</Hl></>}
-          images={[
-            { src: "/images/about-banner.webp", pos: "50% 50%", alt: "Luxury terrace lounge overlooking the city skyline at sunset" },
-            { src: "/images/Driven-banner.webp", pos: "30% 50%", alt: "City skyline at night" },
-            { src: "/images/dreamville/banner-hd.webp", alt: "Exotica Dreamville apartments with green open spaces" },
-          ]}
+          images={homeAboutImages}
         >
           <p className="prose">
             With over two decades of excellence, Exotica has redefined luxury living across Delhi/NCR. From the very first blueprint to the final brick, our commitment has been unwavering to create homes that don’t just shelter, but inspire. Each of our creations is a symphony of architecture, comfort, and craftsmanship, designed to delight, and built to endure.
           </p>
-          <IconList items={stats.map((s) => ({ icon: s.icon, strong: s.num, text: s.label }))} />
+          <IconList items={stats} />
           <Pill href="/about">Get to know the Exotica</Pill>
         </AboutCollage>
       </Section>
@@ -92,17 +80,7 @@ export default function Home() {
           title={<>Our Main <Hl>Focus</Hl></>}
           aside={<p className="focus-intro">From landmark homes to future-ready business spaces and the communities around them, this is where Exotica puts its heart.</p>}
         />
-        <FocusPanels
-          items={focus.map((f, i) => ({
-            href: f.href,
-            img: f.img,
-            pos: f.pos,
-            alt: f.alt,
-            tag: ["Homes & Living", "Business Spaces", "Community"][i],
-            title: `${f.pre} ${f.title}`,
-            text: f.text,
-          }))}
-        />
+        <FocusPanels items={focus} />
       </Section>
 
       <One32Showcase
@@ -117,7 +95,7 @@ export default function Home() {
         }
         image="/images/Banner-one32-23.webp"
         alt="Exotica One32 premium office spaces, Noida Expressway"
-        highlights={one32Highlights.map((c) => ({ icon: c.icon, title: c.t, text: c.d }))}
+        highlights={one32Highlights}
       />
 
       <Section tone="light">
@@ -149,21 +127,7 @@ export default function Home() {
 
       <Section tone="white">
         <SectionHead center label="Media" title={<>Latest News <Hl>&amp; Events</Hl></>} text="Together, we create more than spaces. We create stories." />
-        <NewsCards
-          items={[
-            { href: "/media", img: "/uploads/news/the-times-of-india-october-11-2025.webp", alt: "Exotica Housing in The Times of India", tag: "In the News", date: "11 Oct 2025", title: "Exotica Housing in The Times of India", text: "Read the latest press coverage of Exotica One32 and our projects across leading publications.", by: "Exotica Media" },
-            ...events.map((e) => ({
-              href: `/events-gallery?event_category_id=${e.id}`,
-              img: e.cover,
-              alt: `Exotica Housing event photo, ${e.title}`,
-              tag: "Events",
-              date: e.date,
-              title: e.title,
-              text: `Moments from ${e.title} celebrated with our residents and team. View the full photo gallery.`,
-              by: "Exotica Housing",
-            })),
-          ]}
-        />
+        <NewsCards items={homeNews} />
         <div className="center mt-l" data-anim="fade"><Pill href="/media" variant="outline">View All Media</Pill></div>
       </Section>
 

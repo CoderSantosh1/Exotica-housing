@@ -7,7 +7,7 @@ import Popups from "@/components/layout/Popups";
 import FloatingActions from "@/components/layout/FloatingActions";
 import MotionProvider from "@/components/motion/MotionProvider";
 import Preloader from "@/components/motion/Preloader";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/data/site";
 import "./globals.css";
 
 /* Same fonts as the live exoticahousing.in site */

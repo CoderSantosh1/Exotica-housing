@@ -5,7 +5,7 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 import VideoModalButton from "@/components/ui/VideoModalButton";
 import { Label } from "@/components/ui";
 
-export type Testimonial = { name: string; role: string; thumb: string; href: string; embed: string; project?: string; text?: string };
+import type { Testimonial } from "@/lib/types";
 
 const DEFAULT_TEXT =
   "Discover real stories from real residents — seamless connectivity, peaceful surroundings, the joy of community living and modern amenities.";

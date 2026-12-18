@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
-export type FocusPanel = { href: string; img: string; pos?: string; alt: string; tag: string; title: string; text: string; cta?: string };
+import type { FocusPanel } from "@/lib/types";
 
 /**
  * "Our Main Focus" — expanding image panels.

@@ -1,5 +1,5 @@
 import ProjectPage from "@/components/sections/ProjectPage";
-import { projectMetadata } from "@/lib/projects";
+import { projectMetadata } from "@/lib/metadata";
 
 export const metadata = projectMetadata("exotica-eastern-court");
 

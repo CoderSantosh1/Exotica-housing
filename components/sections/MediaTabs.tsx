@@ -4,8 +4,8 @@ import { useState } from "react";
 import Gallery from "@/components/ui/Gallery";
 import { SectionHead } from "@/components/ui";
 import NewsCards from "./NewsCards";
-import { clippings, coverage, videos } from "@/lib/content";
-import { events } from "@/lib/site";
+import { clippings, coverage, videos } from "@/lib/data/media";
+import { events } from "@/lib/data/site";
 
 const TABS = ["News", "Events", "Videos"] as const;
 
@@ -26,9 +26,9 @@ export default function MediaTabs() {
         <div hidden={tab !== "News"}>
           <SectionHead center label="Press" title="Media Coverage" />
           <NewsCards
-            items={coverage.map(([href, img, title, alt]) => ({
+            items={coverage.map(({ url: href, logo, title, publisher: alt }) => ({
               href,
-              img: `/images/news/${img}.jpg`,
+              img: `/images/news/${logo}.jpg`,
               alt: `${alt} media coverage related to Exotica Housing`,
               tag: "In the News",
               title,
@@ -40,7 +40,7 @@ export default function MediaTabs() {
           />
           <div className="mt-xl">
             <SectionHead center label="Print" title="Media Gallery" />
-            <Gallery contain cols={4} ratio="4 / 3" items={clippings.map(([t, f], i) => ({ src: `/uploads/news/${t}`, full: `/uploads/news/${f}`, alt: `Exotica Housing news clipping ${i + 1}` }))} />
+            <Gallery contain cols={4} ratio="4 / 3" items={clippings.map(({ thumb, full }, i) => ({ src: `/uploads/news/${thumb}`, full: `/uploads/news/${full}`, alt: `Exotica Housing news clipping ${i + 1}` }))} />
           </div>
         </div>
 

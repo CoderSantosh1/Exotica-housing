@@ -1,3 +1,5 @@
+/* Data only — no JSX. Types: lib/types.ts */
+
 export const disclaimerParas: string[] = [
   `This website may include proprietary notices and copyright information, which must be adhered to. The company reserves the right to update or modify any information on this website without prior notice. Improvements and changes to the products, services, and programmes described herein may also be made at any time.`,
   `By accessing this website, the user acknowledges that all content, including brochures and marketing materials, is provided for informational purposes only. The user confirms that they have not relied on this information for making any booking or purchase in any of the company's projects. Nothing on this website constitutes an advertisement, an offer for sale, an invitation to purchase, or a commitment of any nature by the company.`,

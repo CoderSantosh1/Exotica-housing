@@ -1,13 +1,15 @@
-/** Hairline list with a gold diamond. Text before ": " is shown bold. */
-export default function Checklist({ items }: { items: string[] }) {
+import type { BuyerProfile } from "@/lib/types";
+
+/** Hairline list with a gold diamond. Items can be plain text, or { title, text } where the title is bold. */
+export default function Checklist({ items }: { items: (string | BuyerProfile)[] }) {
   return (
     <ul className="checklist" data-stagger>
       {items.map((h) => {
-        const i = h.indexOf(": ");
+        const key = typeof h === "string" ? h : h.title;
         return (
-          <li key={h}>
+          <li key={key}>
             <i aria-hidden="true" />
-            <span>{i > 0 ? <><b>{h.slice(0, i + 1)}</b> {h.slice(i + 2)}</> : h}</span>
+            <span>{typeof h === "string" ? h : <><b>{h.title}:</b> {h.text}</>}</span>
           </li>
         );
       })}

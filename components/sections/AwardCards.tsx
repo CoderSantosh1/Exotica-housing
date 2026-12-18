@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/Icons";
+import type { Award } from "@/lib/types";
 
 /** Awards shown as framed pieces. link="page" goes to /awards, "image" opens the award image. */
-export default function AwardCards({ items, link = "page" }: { items: [string, string, string][]; link?: "page" | "image" }) {
+export default function AwardCards({ items, link = "page" }: { items: Award[]; link?: "page" | "image" }) {
   return (
     <div className="tgrid" data-stagger>
-      {items.map(([f, t, tag]) => {
+      {items.map(({ file: f, title: t, tag }) => {
         const src = `/images/award/${f}.webp`;
         const inner = (
           <>

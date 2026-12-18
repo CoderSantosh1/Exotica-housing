@@ -1,6 +1,6 @@
 import { Hl, Section, SectionHead } from "@/components/ui";
 import { AwardCards, ContactSection, PageBanner } from "@/components/sections";
-import { awards } from "@/lib/content";
+import { awards } from "@/lib/data/awards";
 
 export const metadata = {
   title: "Explore Exotica Housings awards and recognitions celebrating its commitment to quality construction, thoughtful design, and residential development across Delhi-NCR.",

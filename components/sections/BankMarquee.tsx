@@ -1,4 +1,4 @@
-import { banks } from "@/lib/content";
+import { banks } from "@/lib/data/home";
 import { SectionHead } from "@/components/ui";
 
 /** Banking partner logos, slowly scrolling. */

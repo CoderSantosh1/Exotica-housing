@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/ui";
 import { PageBanner } from "@/components/sections";
-import { disclaimerIntro, disclaimerParas } from "@/lib/disclaimer";
+import { disclaimerIntro, disclaimerParas } from "@/lib/data/disclaimer";
 
 export const metadata = {
   title: "Read the official Exotica Housing website disclaimer covering website information, project details, terms of use, limitations, and user responsibilities.",

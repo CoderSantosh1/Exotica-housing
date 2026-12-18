@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pin } from "@/components/ui/Icons";
-import { projectFacts } from "@/lib/content";
-import type { ResidentialCard } from "@/lib/site";
+import { projectFacts } from "@/lib/data/projects";
+import type { ResidentialCard } from "@/lib/types";
 
 /**
  * Residential projects as a typographic index.

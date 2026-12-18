@@ -1,6 +1,6 @@
 import { Hl, Section, SectionHead } from "@/components/ui";
 import { ContactSection, FocusCards, JobList, PageBanner } from "@/components/sections";
-import { culture } from "@/lib/content";
+import { culture } from "@/lib/data/career";
 
 export const metadata = {
   title: "Exotica Housing Careers | Job Opportunities in Noida",
@@ -14,7 +14,7 @@ export default function Career() {
       <PageBanner desktop="/images/career-banner1.webp" mobile="/images/mob-careers-banner.webp" alt="Career opportunities at Exotica Housing" title={<>Careers at <Hl>Exotica</Hl></>} crumb={[{ label: "Career" }]} />
       <Section tone="light">
         <SectionHead center label="Life at Exotica" title="Grow With Us" />
-        <FocusCards items={culture.map((c) => ({ img: c.img, alt: c.alt, title: c.title, text: c.text }))} />
+        <FocusCards items={culture} />
       </Section>
       <Section tone="white" id="openings">
         <SectionHead center label="Join the team" title="Open Positions" />

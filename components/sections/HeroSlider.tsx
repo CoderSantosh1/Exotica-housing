@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { HeroVideo } from "@/lib/types";
 
 export type HeroSlide = {
   desktop: string;
@@ -12,12 +13,6 @@ export type HeroSlide = {
   meta?: ReactNode;
 };
 
-export type HeroVideo = {
-  src: string; // desktop video
-  mobileSrc?: string; // lighter video for phones
-  poster: string;
-  mobilePoster?: string;
-};
 
 /**
  * Full-screen hero.

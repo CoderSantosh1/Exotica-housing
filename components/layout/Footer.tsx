@@ -1,14 +1,6 @@
 import Link from "next/link";
-import { apps, contact, footerNav, residential, socials } from "@/lib/site";
+import { apps, companyNav as company, contact, footerNav, residential, socials } from "@/lib/data/site";
 import { Mail, Phone, Pin, SocialIcon } from "@/components/ui/Icons";
-
-const company = [
-  { label: "About Us", href: "/about" },
-  { label: "Awards", href: "/awards" },
-  { label: "Media", href: "/media" },
-  { label: "Career", href: "/career" },
-  { label: "Contact Us", href: "/contact-us" },
-];
 
 /**
  * Footer — dark, classic luxury:

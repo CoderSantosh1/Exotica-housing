@@ -1,20 +1,13 @@
-export type Project = {
-  slug: string;
-  name: string;
-  title: string;
-  description?: string;
-  banners: { d: string; m: string; alt: string }[];
-  headline: string;
-  about: string;
-  locationBlock?: { title: string; text: string };
-  facts: { location: string; typologies: string; status: string };
-  highlights: string[];
-  units?: { src: string; type: string; area: string }[];
-  layout?: { img: string; full: string; alt: string; legend?: { color: string; label: string }[] };
-  testimonial?: { href: string; embed: string; thumb: string; name: string; title: string };
-  brochure?: string;
-  video?: string;
-  map: string;
+/* Data only — no JSX. Types: lib/types.ts */
+import type { Project, ProjectFact } from "@/lib/types";
+
+/** Short facts per project slug (cards + project list) */
+export const projectFacts: Record<string, ProjectFact> = {
+  dreamville: { status: "10 Acres", type: "Apartments" },
+  fresco: { status: "80% Open", type: "Apartments" },
+  "exotica-elegance": { status: "Indirapuram", type: "Residences" },
+  "exotica-eastern-court": { status: "NH-24", type: "Apartments" },
+  "exotica-east-square": { status: "Ghaziabad", type: "Apartments" },
 };
 
 const NOTE = "*All specifications, design, layout, conditions are only indicative & some of these can be changed at the discretion of Builder/Architect, these are purely conceptual & constitute no legal offerings.";
@@ -135,8 +128,3 @@ export const projects: Record<string, Project> = {
     map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1776.4252352342614!2d77.37959820895954!3d28.640535682127535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf000477011d9%3A0xc5f3be3d092df07c!2sExotica%20East%20Square!5e1!3m2!1sen!2sin!4v1746526508108!5m2!1sen!2sin",
   },
 };
-
-export function projectMetadata(slug: string) {
-  const p = projects[slug];
-  return { title: p.title, description: p.description, alternates: { canonical: `/${slug}` } };
-}

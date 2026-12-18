@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "@/components/ui/Icons";
-import { jobs } from "@/lib/jobs";
+import { jobs } from "@/lib/data/jobs";
 
 /** Open positions as rows; gold fill sweeps in on hover. Plain <a> (query-string URLs). */
 export default function JobList() {

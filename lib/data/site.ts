@@ -1,6 +1,12 @@
+/* Data only — no JSX. Types: lib/types.ts */
+import type { AppLinks, ContactInfo, EventAlbum, NavLink, ResidentialCard, Social } from "@/lib/types";
+
 export const SITE_URL = "https://exoticahousing.in";
 
-export const mainNav = [
+export const RERA_ONE32 = "UPRERAPRJ731857/04/2025";
+
+/** Header menu (Home is added by the header itself) */
+export const mainNav: NavLink[] = [
   { label: "About Us", href: "/about" },
   { label: "Residential", href: "/residential" },
   { label: "Commercial", href: "/exotica-one32/" },
@@ -10,7 +16,8 @@ export const mainNav = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
-export const footerNav = [
+/** Footer "Quick Links" */
+export const footerNav: NavLink[] = [
   { label: "About Us", href: "/about" },
   { label: "Residential", href: "/residential" },
   { label: "Commercial", href: "/exotica-one32/" },
@@ -19,46 +26,35 @@ export const footerNav = [
   { label: "Career", href: "/career" },
 ];
 
-export const footerQuick = [
+/** Footer "Company" */
+export const companyNav: NavLink[] = [
+  { label: "About Us", href: "/about" },
   { label: "Awards", href: "/awards" },
+  { label: "Media", href: "/media" },
+  { label: "Career", href: "/career" },
   { label: "Contact Us", href: "/contact-us" },
-  { label: "Disclaimer", href: "/disclaimer" },
-  { label: "Sitemap", href: "/sitemap" },
 ];
 
-export const contact = {
+export const contact: ContactInfo = {
   office: ["H-63, Sector 63, Noida,", "Uttar Pradesh 201301"],
   phones: ["8010137137", "8010016016"],
   email: "info@exoticahousing.in",
 };
 
-export const socials = [
+export const socials: Social[] = [
   { name: "Facebook", href: "https://www.facebook.com/exoticahousing/", icon: "facebook" },
   { name: "Instagram", href: "https://www.instagram.com/exoticahousing?igsh=MTJwcGJsbmVzODl4ag==", icon: "instagram" },
   { name: "YouTube", href: "https://www.youtube.com/user/ExoticaHousing/videos", icon: "youtube" },
   { name: "X", href: "https://x.com/exoticahousing", icon: "x" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/exotica-housing/", icon: "linkedin" },
-] as const;
+];
 
-export const apps = {
+export const apps: AppLinks = {
   apple: "https://apps.apple.com/in/app/exotica-group/id6746064442",
   google: "https://play.google.com/store/apps/details?id=com.exoticaapp",
 };
 
-export type ResidentialCard = {
-  slug: string;
-  name: string;
-  href: string;
-  homeImage: string;
-  homeAlt: string;
-  listImage: string;
-  listAlt: string;
-  location: string;
-  typologies: string;
-  /** CSS object-position for the HD photo crop (default center) */
-  imagePos?: string;
-};
-
+/** Residential projects (cards, project list, footer, sitemap) */
 export const residential: ResidentialCard[] = [
   {
     slug: "dreamville",
@@ -122,7 +118,8 @@ export const residential: ResidentialCard[] = [
   },
 ];
 
-export const events = [
+/** Event photo albums (media page, events gallery, home news) */
+export const events: EventAlbum[] = [
   {
     id: "2",
     title: "Senior Citizens Day",
@@ -138,5 +135,3 @@ export const events = [
     photos: [1, 4, 7, 10, 2, 3, 5, 6, 8, 9],
   },
 ];
-
-export const RERA_ONE32 = "UPRERAPRJ731857/04/2025";

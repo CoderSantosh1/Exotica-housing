@@ -144,7 +144,7 @@ function setup(root: HTMLElement) {
 
   // Badge pops in spinning (its text ring keeps turning via CSS)
   root.querySelectorAll<HTMLElement>("[data-badge]").forEach((el) => {
-    gsap.fromTo(el, { autoAlpha: 0, scale: 0.2, rotate: -180 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.6, ease: "back.out(1.4)", delay: 1.1, scrollTrigger: once(el, "top 92%") });
+    gsap.fromTo(el, { autoAlpha: 0, scale: 0.2, rotate: -180 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.6, ease: "back.out(1.4)", delay: 1.1, scrollTrigger: { ...once(el, "top 92%"), end: "bottom top" } });
   });
 
   // Showcase photo grows from a rounded card to full width while scrolling

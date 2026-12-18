@@ -4,13 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Close } from "@/components/ui/Icons";
 
-export type GalleryItem = {
-  src: string;
-  full?: string;
-  alt: string;
-  title?: string;
-  sub?: string;
-};
+import type { GalleryItem } from "@/lib/types";
+export type { GalleryItem };
 
 export default function Gallery({
   items,
