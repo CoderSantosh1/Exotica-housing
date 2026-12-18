@@ -288,6 +288,16 @@ html:not(.is-loaded) .hero__meta { animation-play-state: paused; }
 .msplit { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 120px); align-items: center; }
 .msplit--rev .msplit__fig { order: -1; }
 .msplit__body { margin-top: 26px; }
+.msplit__body p,
+.msplit__body .lead {
+  margin: 0;
+  font-family: var(--f-optima);
+  font-size: 18px;
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.msplit__body p + p { margin-top: 18px; }
 .msplit__fig { position: relative; margin: 0; }
 .msplit__img { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--cream); }
 .msplit__fig--arch .msplit__img { border-radius: 999px 999px var(--radius-lg) var(--radius-lg); }
