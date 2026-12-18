@@ -14,8 +14,10 @@ export default function Residential() {
     <>
       <PageBanner video="/video/homevideo.mp4" desktop="/images/fresco/fresco-hd.webp" alt="Exotica Housing residential projects" title={<>Where Everyday Living Meets the <Hl>Extraordinary</Hl></>} crumb={[{ label: "Residential" }]} />
       <Section tone="light">
-        <SectionHead center label="Delivered Projects" title="Here, memories find their address." text="Step into a space where every corner holds a memory, every moment echoes with laughter, and every dream finally feels at home." />
-        <PropertyCards items={residential} layout="grid" />
+        <div className="residential-projects">
+          <SectionHead center label="Delivered Projects" title="Here, memories find their address." text="Step into a space where every corner holds a memory, every moment echoes with laughter, and every dream finally feels at home." />
+          <PropertyCards items={residential} layout="grid" />
+        </div>
       </Section>
       <TestimonialCards items={testimonials} />
       <BankMarquee />
