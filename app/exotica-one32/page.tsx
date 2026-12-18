@@ -2,7 +2,7 @@ import { splitNode } from "@/components/motion/split";
 import { EnquireButton } from "@/components/ui/EnquireButton";
 import { Check } from "@/components/ui/Icons";
 import { Hl, Label, Pill, Section, SectionHead } from "@/components/ui";
-import { Checklist, ContactSection, CtaBand, FaqList, FeatureCards, Intro, MediaSplit, PageBanner } from "@/components/sections";
+import { Checklist, ContactSection, CtaBand, FaqList, FeatureCards, MediaSplit, PageBanner } from "@/components/sections";
 import { one32Advantages, one32Buyers, one32Faqs, one32Features } from "@/lib/content";
 import { RERA_ONE32 } from "@/lib/site";
 
@@ -16,7 +16,7 @@ export default function One32() {
   return (
     <>
       <PageBanner
-        desktop="/images/service/buy-exo-office.jpg"
+        desktop="/images/Banner-one32-23.webp"
         alt="Exotica one32 office building, Sector 132 Noida"
         title={<>Buy Office in <Hl>Exotica one32</Hl> Noida</>}
         crumb={[{ label: "Commercial" }]}
@@ -24,13 +24,20 @@ export default function One32() {
       />
 
       <Section tone="white">
-        <Intro label="Commercial • IT/ITES" title={<>Invest in Excellence: Your Luxury Office in <Hl>Exotica one32</Hl>, Noida</>}>
+        <MediaSplit
+          label="Commercial • IT/ITES"
+          title={<>Invest in Excellence: Your Luxury Office in <Hl>Exotica one32</Hl>, Noida</>}
+          image="/images/service/buy-exo-office.jpg"
+          alt="Modern, light-filled office interior designed for productive work"
+          variant="arch"
+          ratio="4 / 4.4"
+        >
           <p className="lead">
             Position your business at the pinnacle of prestige and performance by choosing to <strong>buy an office in Exotica one32 Noida</strong>. Nestled strategically on the bustling Noida Expressway, Exotica one32 is not merely a commercial complex; it is an architectural masterpiece and a visionary business ecosystem, designed for enterprises that demand nothing less than exceptional.
           </p>
           <p>Exotica one32 represents the zenith of modern commercial design, seamlessly blending cutting-edge technology with opulent aesthetics. Every office space within this landmark development is crafted to inspire productivity, foster collaboration, and reflect the esteemed image of your brand. From panoramic glass facades inviting abundant natural light to intelligent space planning for optimal efficiency, these offices redefine the corporate environment.</p>
           <p>Securing an office in Exotica one32 means more than just a physical address; it&apos;s an investment in a future-ready workspace within Noida&apos;s thriving Central Business District. Benefit from excellent connectivity, a vibrant commercial ecosystem, and a modern business environment, all backed by Exotica Group&apos;s two decades of trust and delivery excellence. Elevate your business address, elevate your success.</p>
-        </Intro>
+        </MediaSplit>
       </Section>
 
       <Section tone="light">

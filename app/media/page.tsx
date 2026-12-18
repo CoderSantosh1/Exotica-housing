@@ -10,7 +10,7 @@ export const metadata = {
 export default function Media() {
   return (
     <>
-      <PageBanner desktop="/images/media_banner.webp" mobile="/images/media_banner_mob.webp" alt="Media coverage and news updates about Exotica Housing" title={<>News, Events &amp; <Hl>Media</Hl></>} crumb={[{ label: "Media" }]} />
+      <PageBanner desktop="/images/event-banner.webp" mobile="/images/event-banner.webp" alt="Exotica Housing event at a modern venue" title={<>News, Events &amp; <Hl>Media</Hl></>} crumb={[{ label: "Media" }]} />
       <MediaTabs />
     </>
   );

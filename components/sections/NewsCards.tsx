@@ -15,7 +15,7 @@ export default function NewsCards({ items, cols = 3 }: { items: NewsItem[]; cols
       {items.map((n) => {
         const ext = n.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
         return (
-          <a href={n.href} className="ncard" key={n.href + n.title} {...ext}>
+          <a href={n.href} className={`ncard ${n.contain ? "ncard--contain" : ""}`} key={n.href + n.title} {...ext}>
             <div className="ncard__img">
               <Image src={n.img} alt={n.alt} fill quality={90} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
             </div>

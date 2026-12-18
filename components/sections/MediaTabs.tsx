@@ -40,7 +40,7 @@ export default function MediaTabs() {
           />
           <div className="mt-xl">
             <SectionHead center label="Print" title="Media Gallery" />
-            <Gallery cols={4} ratio="3 / 4" items={clippings.map(([t, f], i) => ({ src: `/uploads/news/${t}`, full: `/uploads/news/${f}`, alt: `Exotica Housing news clipping ${i + 1}` }))} />
+            <Gallery contain cols={4} ratio="4 / 3" items={clippings.map(([t, f], i) => ({ src: `/uploads/news/${t}`, full: `/uploads/news/${f}`, alt: `Exotica Housing news clipping ${i + 1}` }))} />
           </div>
         </div>
 
